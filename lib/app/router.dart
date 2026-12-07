@@ -26,6 +26,16 @@ String get _initialLocation {
 
 final GoRouter appRouter = GoRouter(
   initialLocation: _initialLocation,
+  redirect: (context, state) {
+    if (!AppConfig.isSupabaseConfigured) return null;
+
+    final isSignedIn = Supabase.instance.client.auth.currentSession != null;
+    final isOnSignIn = state.matchedLocation == AppRoutes.signIn;
+
+    if (!isSignedIn && !isOnSignIn) return AppRoutes.signIn;
+    if (isSignedIn && isOnSignIn) return AppRoutes.home;
+    return null;
+  },
   routes: [
     GoRoute(
       path: AppRoutes.signIn,
