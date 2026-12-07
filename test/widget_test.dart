@@ -35,7 +35,7 @@ void main() {
     expect(find.text('Welcome to Nourish'), findsOneWidget);
     expect(find.text('Home'), findsWidgets);
 
-    await tester.tap(find.text('English'));
+    await tester.tap(find.text('العربية'));
     await tester.pumpAndSettle();
 
     expect(find.text('أهلاً بك في Nourish'), findsOneWidget);
