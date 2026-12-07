@@ -45,8 +45,10 @@ class AppLocalizations {
       ? 'تسجيل الدخول غير مُعدّ بعد'
       : 'Sign-in is not configured yet';
   String get authConfigHint => isArabic
-      ? 'أضف رابط مشروع Supabase ومفتاحه العام عند تشغيل التطبيق لتفعيل الحسابات.'
-      : 'Provide your Supabase project URL and publishable key at launch to enable accounts.';
+      ? 'أضف رابط مشروع Supabase ومفتاحه العام عند تشغيل التطبيق '
+          'لتفعيل الحسابات.'
+      : 'Provide your Supabase project URL and publishable key at '
+          'launch to enable accounts.';
   String get authSuccess => isArabic
       ? 'تم إنشاء الحساب. تحقق من بريدك الإلكتروني لتأكيده.'
       : 'Account created. Check your email to confirm your address.';
