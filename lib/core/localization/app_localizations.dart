@@ -37,6 +37,8 @@ class AppLocalizations {
   String get switchToSignIn => isArabic
       ? 'لديك حساب بالفعل؟ سجل الدخول'
       : 'Already have an account? Sign in';
+  String get signOut => isArabic ? 'تسجيل الخروج' : 'Sign out';
+  String get signedInAs => isArabic ? 'تم تسجيل الدخول باستخدام' : 'Signed in as';
   String get authNotConfigured => isArabic
       ? 'تسجيل الدخول غير مُعدّ بعد'
       : 'Sign-in is not configured yet';
