@@ -4,24 +4,23 @@ class NourishDatabase {
   NourishDatabase({
     DatabaseFactory? factory,
     Future<String> Function()? databasePathProvider,
-    String? databasePath,
+    this.databasePath,
   })  : _factory = factory ?? databaseFactory,
-        _databasePathProvider = databasePathProvider ?? getDatabasesPath,
-        _databasePath = databasePath;
+        _databasePathProvider = databasePathProvider ?? getDatabasesPath;
 
   static const int schemaVersion = 1;
   static const String databaseFileName = 'nourish.db';
 
   final DatabaseFactory _factory;
   final Future<String> Function() _databasePathProvider;
-  final String? _databasePath;
+  final String? databasePath;
 
   Future<Database>? _databaseFuture;
 
   Future<Database> get database => _databaseFuture ??= _open();
 
   Future<Database> _open() async {
-    final path = _databasePath ?? '${await _databasePathProvider()}/$databaseFileName';
+    final path = databasePath ?? '${await _databasePathProvider()}/$databaseFileName';
 
     try {
       return await _factory.openDatabase(
