@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:go_router/go_router.dart';
 
+import '../core/localization/app_localizations.dart';
 import '../features/home/presentation/home_page.dart';
 import '../features/shell/presentation/app_shell.dart';
 
@@ -60,6 +61,13 @@ class PlaceholderPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(child: Text(routeName));
+    final strings = AppLocalizations.of(context);
+    final title = switch (routeName) {
+      'progress' => strings.progress,
+      'coach' => strings.coach,
+      'profile' => strings.profile,
+      _ => strings.home,
+    };
+    return Center(child: Text(title));
   }
 }
