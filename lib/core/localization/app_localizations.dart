@@ -60,7 +60,7 @@ class AppLocalizations {
   String get passwordTooShort => isArabic
       ? 'يجب ألا تقل كلمة المرور عن 8 أحرف.'
       : 'Password must be at least 8 characters.';
-  String get monday => isArabic ? 'ن' : 'M';
+  String get monday => isArabic ? 'إ' : 'M';
   String get tuesday => isArabic ? 'ث' : 'T';
   String get wednesday => isArabic ? 'ر' : 'W';
   String get thursday => isArabic ? 'خ' : 'T';
