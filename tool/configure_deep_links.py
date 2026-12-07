@@ -82,18 +82,18 @@ def configure_android() -> None:
     if gradle_file.suffix == ".kts":
         updated_source, replacements = re.subn(
             r"minSdk\s*=\s*flutter\.minSdkVersion",
-            "minSdk = 23",
+            "minSdk = 24",
             gradle_source,
             count=1,
         )
     else:
         updated_source, replacements = re.subn(
             r"minSdkVersion\s+flutter\.minSdkVersion",
-            "minSdkVersion 23",
+            "minSdkVersion 24",
             gradle_source,
             count=1,
         )
-    if replacements == 0 and "minSdk = 23" not in gradle_source:
+    if replacements == 0 and "minSdk = 24" not in gradle_source and "minSdkVersion 24" not in gradle_source:
         raise SystemExit("Could not set Android minSdk to 23.")
     gradle_file.write_text(updated_source, encoding="utf-8")
 
