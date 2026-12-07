@@ -5,6 +5,7 @@ import 'package:nourish/core/storage/nourish_database.dart';
 import 'package:nourish/features/nutrition/data/repositories/food_repository.dart';
 import 'package:nourish/features/nutrition/data/repositories/nutrition_goal_repository.dart';
 import 'package:nourish/features/nutrition/data/repositories/nutrition_log_repository.dart';
+import 'package:nourish/features/nutrition/domain/entities/food.dart';
 import 'package:nourish/features/nutrition/domain/entities/food_log.dart';
 import 'package:nourish/features/nutrition/domain/entities/nutrition_facts.dart';
 import 'package:nourish/features/nutrition/domain/entities/nutrition_goal.dart';
