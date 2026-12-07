@@ -200,7 +200,7 @@ class NutritionLogRepository {
         where: 'id = ? AND owner_id = ?',
         whereArgs: [itemId, ownerId],
       );
-      await _markLogPending(txn, ownerId, logId);
+      await _markLogLocalOnly(txn, ownerId, logId);
       return updated;
     });
   }
@@ -242,7 +242,7 @@ class NutritionLogRepository {
           whereArgs: [logId, ownerId],
         );
       } else {
-        await _markLogPending(txn, ownerId, logId);
+        await _markLogLocalOnly(txn, ownerId, logId);
       }
       return deleted;
     });
@@ -261,7 +261,7 @@ class NutritionLogRepository {
     );
   }
 
-  Future<void> _markLogPending(
+  Future<void> _markLogLocalOnly(
     Transaction txn,
     String ownerId,
     String logId,
