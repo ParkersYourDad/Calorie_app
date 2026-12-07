@@ -6,8 +6,6 @@ import 'secure_key_value_store.dart';
 
 final localOperationQueueProvider = Provider<LocalOperationQueue>((ref) {
   return LocalOperationQueue(
-    secureKeyStore: const FlutterSecureKeyValueStore(
-      const FlutterSecureStorage(),
-    ),
+    secureKeyStore: const FlutterSecureKeyValueStore(FlutterSecureStorage()),
   );
 });
