@@ -282,7 +282,7 @@ class _NutrientRow extends StatelessWidget {
             ),
           ),
           Text(
-            value == null ? '—' : '${(value! * quantity).toStringAsFixed(1)}',
+            value == null ? '—' : (value! * quantity).toStringAsFixed(1),
             style: CupertinoTheme.of(context)
                 .textTheme
                 .textStyle
