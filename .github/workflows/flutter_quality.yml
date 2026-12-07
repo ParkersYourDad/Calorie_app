@@ -1,0 +1,89 @@
+name: Flutter quality
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nourish-phase1-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.head_ref || github.ref }}
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.2'
+          cache: true
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Resolve dependencies
+        run: flutter pub get
+      - name: Format Dart sources
+        run: dart format lib test
+      - name: Capture formatter patch
+        run: git diff --binary -- lib test > /tmp/dart-format.patch
+      - name: Upload formatter patch
+        uses: actions/upload-artifact@v6
+        with:
+          name: dart-format-patch
+          path: /tmp/dart-format.patch
+          if-no-files-found: ignore
+      - name: Analyze
+        run: flutter analyze --fatal-infos
+      - name: Test
+        run: flutter test --reporter expanded
+      - name: Generate native runners
+        run: bash tool/bootstrap_platforms.sh
+      - name: Commit generated runners, lockfile, and formatted sources
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin "${GITHUB_HEAD_REF}"
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse "origin/${GITHUB_HEAD_REF}")" ]; then
+            echo 'Branch advanced during validation; a newer run will commit generated files.'
+            exit 0
+          fi
+          git add android ios pubspec.yaml pubspec.lock lib test analysis_options.yaml
+          git add -f .metadata
+          if git diff --cached --quiet; then
+            echo 'No generated or formatted changes to commit.'
+          else
+            git commit -m 'chore(phase-1): add native runners and lock dependencies'
+            git push origin "HEAD:${GITHUB_HEAD_REF}"
+          fi
+      - name: Build Android debug APK
+        run: flutter build apk --debug
+
+  ios:
+    if: github.event_name != 'push'
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.2'
+          cache: true
+      - name: Resolve dependencies
+        run: flutter pub get
+      - name: Generate native runners
+        run: bash tool/bootstrap_platforms.sh
+      - name: Build iOS simulator app
+        run: flutter build ios --simulator --no-codesign
