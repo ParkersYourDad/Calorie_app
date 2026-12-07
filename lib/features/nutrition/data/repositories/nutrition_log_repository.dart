@@ -23,7 +23,11 @@ class NutritionLogRepository {
   }) async {
     _validateOwnerId(ownerId);
     if (items.isEmpty) {
-      throw ArgumentError.value(items, 'items', 'must contain at least one item');
+      throw ArgumentError.value(
+        items,
+        'items',
+        'must contain at least one item',
+      );
     }
     for (final item in items) {
       if (!item.quantity.isFinite || item.quantity <= 0) {
@@ -227,7 +231,8 @@ class NutritionLogRepository {
         where: 'id = ? AND owner_id = ?',
         whereArgs: [itemId, ownerId],
       );
-      final remaining = Sqflite.firstIntValue(
+      final remaining =
+          Sqflite.firstIntValue(
             await txn.rawQuery(
               'SELECT COUNT(*) FROM food_log_items '
               'WHERE food_log_id = ? AND owner_id = ?',

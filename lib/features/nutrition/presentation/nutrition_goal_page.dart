@@ -64,9 +64,8 @@ class _NutritionGoalPageState extends ConsumerState<NutritionGoalPage> {
       child: SafeArea(
         child: goal.when(
           loading: () => const Center(child: CupertinoActivityIndicator()),
-          error: (error, stackTrace) => Center(
-            child: Text(strings.authFailure),
-          ),
+          error: (error, stackTrace) =>
+              Center(child: Text(strings.authFailure)),
           data: (_) => ListView(
             padding: const EdgeInsets.fromLTRB(20, 22, 20, 30),
             children: [
@@ -122,7 +121,9 @@ class _NutritionGoalPageState extends ConsumerState<NutritionGoalPage> {
 
     setState(() => _saving = true);
     try {
-      await ref.read(nutritionGoalRepositoryProvider).saveGoal(
+      await ref
+          .read(nutritionGoalRepositoryProvider)
+          .saveGoal(
             NutritionGoal(
               ownerId: ref.read(nutritionOwnerIdProvider),
               caloriesKcal: parsed[0],
@@ -181,14 +182,11 @@ class _GoalField extends StatelessWidget {
             padding: const EdgeInsetsDirectional.only(start: 2, bottom: 7),
             child: Text(
               label,
-              style: CupertinoTheme.of(context)
-                  .textTheme
-                  .textStyle
-                  .copyWith(
-                    color: CupertinoColors.secondaryLabel.resolveFrom(context),
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                  ),
+              style: CupertinoTheme.of(context).textTheme.textStyle.copyWith(
+                color: CupertinoColors.secondaryLabel.resolveFrom(context),
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
           CupertinoTextField(

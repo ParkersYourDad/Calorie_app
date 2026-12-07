@@ -175,7 +175,9 @@ class FoodRepository {
       nutrition.sugarGrams,
       nutrition.sodiumMilligrams,
     ];
-    if (values.any((value) => value != null && (!value.isFinite || value < 0))) {
+    if (values.any(
+      (value) => value != null && (!value.isFinite || value < 0),
+    )) {
       throw ArgumentError('Nutrition values must be finite and non-negative.');
     }
   }

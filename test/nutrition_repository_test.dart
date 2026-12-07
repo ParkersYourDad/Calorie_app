@@ -73,56 +73,59 @@ void main() {
     expect(otherResults.map((food) => food.id), contains(sharedFood.id));
   });
 
-  test('meal writes are transactional and daily totals scale by quantity', () async {
-    final food = await foodRepository.createUserFood(
-      ownerId: 'owner-a',
-      name: 'Greek yogurt',
-      servingDescription: '170 g cup',
-      servingGrams: 170,
-      nutrition: const NutritionFacts(
-        caloriesKcal: 120,
-        proteinGrams: 17,
-        carbohydrateGrams: 8,
-        fatGrams: 3,
-        sugarGrams: 6,
-        sodiumMilligrams: 60,
-      ),
-    );
+  test(
+    'meal writes are transactional and daily totals scale by quantity',
+    () async {
+      final food = await foodRepository.createUserFood(
+        ownerId: 'owner-a',
+        name: 'Greek yogurt',
+        servingDescription: '170 g cup',
+        servingGrams: 170,
+        nutrition: const NutritionFacts(
+          caloriesKcal: 120,
+          proteinGrams: 17,
+          carbohydrateGrams: 8,
+          fatGrams: 3,
+          sugarGrams: 6,
+          sodiumMilligrams: 60,
+        ),
+      );
 
-    final log = await logRepository.createMealLog(
-      ownerId: 'owner-a',
-      mealType: MealType.breakfast,
-      localDate: '2026-12-07',
-      items: [FoodLogItemDraft(food: food, quantity: 2)],
-    );
+      final log = await logRepository.createMealLog(
+        ownerId: 'owner-a',
+        mealType: MealType.breakfast,
+        localDate: '2026-12-07',
+        items: [FoodLogItemDraft(food: food, quantity: 2)],
+      );
 
-    final summary = await logRepository.getDailySummary(
-      ownerId: 'owner-a',
-      localDate: '2026-12-07',
-    );
+      final summary = await logRepository.getDailySummary(
+        ownerId: 'owner-a',
+        localDate: '2026-12-07',
+      );
 
-    expect(log.items, hasLength(1));
-    expect(summary.caloriesKcal, 240);
-    expect(summary.proteinGrams, 34);
-    expect(summary.carbohydrateGrams, 16);
-    expect(summary.fatGrams, 6);
-    expect(summary.mealCount, 1);
-    expect(summary.itemCount, 1);
-    expect(summary.sugarGrams, 12);
-    expect(summary.sodiumMilligrams, 120);
+      expect(log.items, hasLength(1));
+      expect(summary.caloriesKcal, 240);
+      expect(summary.proteinGrams, 34);
+      expect(summary.carbohydrateGrams, 16);
+      expect(summary.fatGrams, 6);
+      expect(summary.mealCount, 1);
+      expect(summary.itemCount, 1);
+      expect(summary.sugarGrams, 12);
+      expect(summary.sodiumMilligrams, 120);
 
-    final updated = await logRepository.updateItemQuantity(
-      ownerId: 'owner-a',
-      itemId: log.items.single.id,
-      quantity: 1.5,
-    );
-    final updatedSummary = await logRepository.getDailySummary(
-      ownerId: 'owner-a',
-      localDate: '2026-12-07',
-    );
-    expect(updated, 1);
-    expect(updatedSummary.caloriesKcal, 180);
-  });
+      final updated = await logRepository.updateItemQuantity(
+        ownerId: 'owner-a',
+        itemId: log.items.single.id,
+        quantity: 1.5,
+      );
+      final updatedSummary = await logRepository.getDailySummary(
+        ownerId: 'owner-a',
+        localDate: '2026-12-07',
+      );
+      expect(updated, 1);
+      expect(updatedSummary.caloriesKcal, 180);
+    },
+  );
 
   test('logged nutrition snapshots do not change with catalog edits', () async {
     final food = await foodRepository.createUserFood(

@@ -346,8 +346,11 @@ class _WeekStrip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final today = DateTime.now();
-    final monday = DateTime(today.year, today.month, today.day)
-        .subtract(Duration(days: today.weekday - 1));
+    final monday = DateTime(
+      today.year,
+      today.month,
+      today.day,
+    ).subtract(Duration(days: today.weekday - 1));
     final labels = [
       strings.monday,
       strings.tuesday,
@@ -379,7 +382,10 @@ class _WeekStrip extends StatelessWidget {
                 ),
               ),
               const Spacer(),
-              Text(strings.streak, style: TextStyle(color: muted, fontSize: 11)),
+              Text(
+                strings.streak,
+                style: TextStyle(color: muted, fontSize: 11),
+              ),
               const SizedBox(width: 6),
               Text('—', style: TextStyle(color: textColor, fontSize: 11)),
             ],
@@ -568,7 +574,6 @@ class _MealCard extends StatelessWidget {
   }
 }
 
-
 void _showItemActions(
   BuildContext context,
   WidgetRef ref,
@@ -646,7 +651,9 @@ Future<void> _showQuantityDialog(
     );
     if (confirmed != true) return;
     final quantity = double.parse(controller.text.trim());
-    await ref.read(nutritionLogRepositoryProvider).updateItemQuantity(
+    await ref
+        .read(nutritionLogRepositoryProvider)
+        .updateItemQuantity(
           ownerId: ref.read(nutritionOwnerIdProvider),
           itemId: item.id,
           quantity: quantity,
@@ -684,10 +691,9 @@ Future<void> _confirmDeleteItem(
     ),
   );
   if (confirmed != true) return;
-  await ref.read(nutritionLogRepositoryProvider).deleteItem(
-        ownerId: ref.read(nutritionOwnerIdProvider),
-        itemId: item.id,
-      );
+  await ref
+      .read(nutritionLogRepositoryProvider)
+      .deleteItem(ownerId: ref.read(nutritionOwnerIdProvider), itemId: item.id);
   ref.invalidate(nutritionSummaryForDateProvider(localDate));
   ref.invalidate(foodLogsForDateProvider(localDate));
 }

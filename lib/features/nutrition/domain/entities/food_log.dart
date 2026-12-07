@@ -1,18 +1,10 @@
 import 'food.dart';
 import 'nutrition_facts.dart';
 
-enum MealType {
-  breakfast,
-  lunch,
-  dinner,
-  snack,
-}
+enum MealType { breakfast, lunch, dinner, snack }
 
 class FoodLogItemDraft {
-  const FoodLogItemDraft({
-    required this.food,
-    this.quantity = 1,
-  });
+  const FoodLogItemDraft({required this.food, this.quantity = 1});
 
   final Food food;
   final double quantity;
@@ -49,7 +41,8 @@ class FoodLogItem {
   final NutritionFacts nutritionPerServing;
   final DateTime createdAtUtc;
 
-  NutritionFacts get totalNutrition => nutritionPerServing.multipliedBy(quantity);
+  NutritionFacts get totalNutrition =>
+      nutritionPerServing.multipliedBy(quantity);
 
   Map<String, Object?> toMap() {
     return {

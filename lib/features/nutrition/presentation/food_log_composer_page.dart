@@ -58,17 +58,13 @@ class _FoodLogComposerPageState extends ConsumerState<FoodLogComposerPage> {
                 children: [
                   Text(
                     food.name,
-                    style: CupertinoTheme.of(context)
-                        .textTheme
-                        .textStyle
+                    style: CupertinoTheme.of(context).textTheme.textStyle
                         .copyWith(fontSize: 22, fontWeight: FontWeight.w700),
                   ),
                   const SizedBox(height: 6),
                   Text(
                     food.servingDescription,
-                    style: CupertinoTheme.of(context)
-                        .textTheme
-                        .textStyle
+                    style: CupertinoTheme.of(context).textTheme.textStyle
                         .copyWith(
                           color: CupertinoColors.secondaryLabel.resolveFrom(
                             context,
@@ -85,9 +81,7 @@ class _FoodLogComposerPageState extends ConsumerState<FoodLogComposerPage> {
                   ),
                   Text(
                     strings.calories,
-                    style: CupertinoTheme.of(context)
-                        .textTheme
-                        .textStyle
+                    style: CupertinoTheme.of(context).textTheme.textStyle
                         .copyWith(
                           color: CupertinoColors.secondaryLabel.resolveFrom(
                             context,
@@ -191,18 +185,19 @@ class _FoodLogComposerPageState extends ConsumerState<FoodLogComposerPage> {
     setState(() => _saving = true);
     try {
       final ownerId = ref.read(nutritionOwnerIdProvider);
-      await ref.read(nutritionLogRepositoryProvider).createMealLog(
+      await ref
+          .read(nutritionLogRepositoryProvider)
+          .createMealLog(
             ownerId: ownerId,
             mealType: _mealType,
-            items: [
-              FoodLogItemDraft(food: widget.food, quantity: quantity),
-            ],
+            items: [FoodLogItemDraft(food: widget.food, quantity: quantity)],
           );
 
       ref.invalidate(todayNutritionSummaryProvider);
       ref.invalidate(todayFoodLogsProvider);
       final now = DateTime.now();
-      final dateKey = '${now.year.toString().padLeft(4, '0')}-'
+      final dateKey =
+          '${now.year.toString().padLeft(4, '0')}-'
           '${now.month.toString().padLeft(2, '0')}-'
           '${now.day.toString().padLeft(2, '0')}';
       ref.invalidate(nutritionSummaryForDateProvider(dateKey));
@@ -244,9 +239,7 @@ class _SectionLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       text,
-      style: CupertinoTheme.of(context)
-          .textTheme
-          .textStyle
+      style: CupertinoTheme.of(context).textTheme.textStyle
           .copyWith(fontWeight: FontWeight.w600, fontSize: 14),
     );
   }
@@ -272,20 +265,15 @@ class _NutrientRow extends StatelessWidget {
           Expanded(
             child: Text(
               label,
-              style: CupertinoTheme.of(context)
-                  .textTheme
-                  .textStyle
-                  .copyWith(
-                    color: CupertinoColors.secondaryLabel.resolveFrom(context),
-                    fontSize: 13,
-                  ),
+              style: CupertinoTheme.of(context).textTheme.textStyle.copyWith(
+                color: CupertinoColors.secondaryLabel.resolveFrom(context),
+                fontSize: 13,
+              ),
             ),
           ),
           Text(
             value == null ? '—' : (value! * quantity).toStringAsFixed(1),
-            style: CupertinoTheme.of(context)
-                .textTheme
-                .textStyle
+            style: CupertinoTheme.of(context).textTheme.textStyle
                 .copyWith(fontWeight: FontWeight.w600, fontSize: 13),
           ),
         ],

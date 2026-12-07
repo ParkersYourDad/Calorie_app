@@ -87,10 +87,8 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: AppRoutes.foodEntry,
       name: 'food-entry',
-      pageBuilder: (context, state) => CupertinoPage<void>(
-        key: state.pageKey,
-        child: const FoodEntryPage(),
-      ),
+      pageBuilder: (context, state) =>
+          CupertinoPage<void>(key: state.pageKey, child: const FoodEntryPage()),
     ),
     GoRoute(
       path: AppRoutes.nutritionGoal,

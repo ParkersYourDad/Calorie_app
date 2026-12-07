@@ -23,10 +23,7 @@ class NutritionSummary {
   final int mealCount;
   final int itemCount;
 
-  factory NutritionSummary.fromMap(
-    String localDate,
-    Map<String, Object?> row,
-  ) {
+  factory NutritionSummary.fromMap(String localDate, Map<String, Object?> row) {
     return NutritionSummary(
       localDate: localDate,
       caloriesKcal: _number(row['calories_kcal']) ?? 0,

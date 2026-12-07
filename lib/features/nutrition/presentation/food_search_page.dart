@@ -43,9 +43,8 @@ class _FoodSearchPageState extends ConsumerState<FoodSearchPage> {
             ),
             Expanded(
               child: foods.when(
-                loading: () => const Center(
-                  child: CupertinoActivityIndicator(),
-                ),
+                loading: () =>
+                    const Center(child: CupertinoActivityIndicator()),
                 error: (error, stackTrace) => _EmptyState(
                   icon: CupertinoIcons.exclamationmark_circle,
                   title: strings.authFailure,
@@ -138,9 +137,7 @@ class _FoodTile extends StatelessWidget {
                     food.name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: CupertinoTheme.of(context)
-                        .textTheme
-                        .textStyle
+                    style: CupertinoTheme.of(context).textTheme.textStyle
                         .copyWith(fontWeight: FontWeight.w600),
                   ),
                   const SizedBox(height: 3),
@@ -151,9 +148,7 @@ class _FoodTile extends StatelessWidget {
                     ].join(' · '),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: CupertinoTheme.of(context)
-                        .textTheme
-                        .textStyle
+                    style: CupertinoTheme.of(context).textTheme.textStyle
                         .copyWith(
                           color: CupertinoColors.secondaryLabel.resolveFrom(
                             context,
@@ -170,16 +165,12 @@ class _FoodTile extends StatelessWidget {
               children: [
                 Text(
                   food.nutrition.caloriesKcal.toStringAsFixed(0),
-                  style: CupertinoTheme.of(context)
-                      .textTheme
-                      .textStyle
+                  style: CupertinoTheme.of(context).textTheme.textStyle
                       .copyWith(fontWeight: FontWeight.w700),
                 ),
                 Text(
                   strings.calories.split(' ').first,
-                  style: CupertinoTheme.of(context)
-                      .textTheme
-                      .textStyle
+                  style: CupertinoTheme.of(context).textTheme.textStyle
                       .copyWith(
                         color: CupertinoColors.secondaryLabel.resolveFrom(
                           context,
@@ -230,22 +221,17 @@ class _EmptyState extends StatelessWidget {
             Text(
               title,
               textAlign: TextAlign.center,
-              style: CupertinoTheme.of(context)
-                  .textTheme
-                  .textStyle
+              style: CupertinoTheme.of(context).textTheme.textStyle
                   .copyWith(fontWeight: FontWeight.w600, fontSize: 17),
             ),
             const SizedBox(height: 8),
             Text(
               subtitle,
               textAlign: TextAlign.center,
-              style: CupertinoTheme.of(context)
-                  .textTheme
-                  .textStyle
-                  .copyWith(
-                    color: CupertinoColors.secondaryLabel.resolveFrom(context),
-                    height: 1.45,
-                  ),
+              style: CupertinoTheme.of(context).textTheme.textStyle.copyWith(
+                color: CupertinoColors.secondaryLabel.resolveFrom(context),
+                height: 1.45,
+              ),
             ),
           ],
         ),

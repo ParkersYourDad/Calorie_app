@@ -83,9 +83,7 @@ class _FoodEntryPageState extends ConsumerState<FoodEntryPage> {
             const SizedBox(height: 12),
             Text(
               strings.nutritionSummary,
-              style: CupertinoTheme.of(context)
-                  .textTheme
-                  .textStyle
+              style: CupertinoTheme.of(context).textTheme.textStyle
                   .copyWith(fontWeight: FontWeight.w700, fontSize: 17),
             ),
             const SizedBox(height: 12),
@@ -189,7 +187,9 @@ class _FoodEntryPageState extends ConsumerState<FoodEntryPage> {
 
     setState(() => _saving = true);
     try {
-      final food = await ref.read(foodRepositoryProvider).createUserFood(
+      final food = await ref
+          .read(foodRepositoryProvider)
+          .createUserFood(
             ownerId: ref.read(nutritionOwnerIdProvider),
             name: name,
             brand: _brand.text,
@@ -256,14 +256,11 @@ class _Field extends StatelessWidget {
             padding: const EdgeInsetsDirectional.only(start: 2, bottom: 7),
             child: Text(
               label,
-              style: CupertinoTheme.of(context)
-                  .textTheme
-                  .textStyle
-                  .copyWith(
-                    color: CupertinoColors.secondaryLabel.resolveFrom(context),
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                  ),
+              style: CupertinoTheme.of(context).textTheme.textStyle.copyWith(
+                color: CupertinoColors.secondaryLabel.resolveFrom(context),
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
           CupertinoTextField(

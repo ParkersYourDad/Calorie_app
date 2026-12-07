@@ -120,7 +120,9 @@ class AppLocalizations {
       : 'Data is stored on this device until an account is connected.';
   String get edit => isArabic ? 'تعديل' : 'Edit';
   String get delete => isArabic ? 'حذف' : 'Delete';
-  String get confirmDeleteItem => isArabic ? 'هل تريد حذف هذا العنصر من الوجبة؟' : 'Remove this item from the meal?';
+  String get confirmDeleteItem => isArabic
+      ? 'هل تريد حذف هذا العنصر من الوجبة؟'
+      : 'Remove this item from the meal?';
   String get cancel => isArabic ? 'إلغاء' : 'Cancel';
 
   static AppLocalizations of(BuildContext context) {

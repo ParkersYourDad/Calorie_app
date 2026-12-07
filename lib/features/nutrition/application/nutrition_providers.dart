@@ -26,8 +26,8 @@ class SelectedNutritionDateController extends Notifier<DateTime> {
 
 final selectedNutritionDateProvider =
     NotifierProvider<SelectedNutritionDateController, DateTime>(
-  SelectedNutritionDateController.new,
-);
+      SelectedNutritionDateController.new,
+    );
 
 const String localPreviewOwnerId = 'local-preview';
 
@@ -54,59 +54,49 @@ final nutritionGoalRepositoryProvider = Provider<NutritionGoalRepository>((
   return NutritionGoalRepository(ref.watch(nourishDatabaseProvider));
 });
 
-final foodSearchProvider =
-    FutureProvider.autoDispose.family<List<Food>, String>((ref, query) {
+final foodSearchProvider = FutureProvider.autoDispose
+    .family<List<Food>, String>((ref, query) {
       final ownerId = ref.watch(nutritionOwnerIdProvider);
-      return ref
-          .watch(foodRepositoryProvider)
-          .searchFoods(ownerId, query);
+      return ref.watch(foodRepositoryProvider).searchFoods(ownerId, query);
     });
 
-final todayFoodLogsProvider = FutureProvider.autoDispose<List<FoodLog>>((
-  ref,
-) {
+final todayFoodLogsProvider = FutureProvider.autoDispose<List<FoodLog>>((ref) {
   final ownerId = ref.watch(nutritionOwnerIdProvider);
   final now = DateTime.now();
-  return ref.watch(nutritionLogRepositoryProvider).getLogsForDay(
-        ownerId: ownerId,
-        localDate: _localDate(now),
-      );
+  return ref
+      .watch(nutritionLogRepositoryProvider)
+      .getLogsForDay(ownerId: ownerId, localDate: _localDate(now));
 });
 
 final todayNutritionSummaryProvider =
     FutureProvider.autoDispose<NutritionSummary>((ref) {
       final ownerId = ref.watch(nutritionOwnerIdProvider);
       final localDate = _localDate(DateTime.now());
-      return ref.watch(nutritionLogRepositoryProvider).getDailySummary(
-            ownerId: ownerId,
-            localDate: localDate,
-          );
+      return ref
+          .watch(nutritionLogRepositoryProvider)
+          .getDailySummary(ownerId: ownerId, localDate: localDate);
     });
 
-
-final foodLogsForDateProvider =
-    FutureProvider.autoDispose.family<List<FoodLog>, String>((ref, localDate) {
-  final ownerId = ref.watch(nutritionOwnerIdProvider);
-  return ref.watch(nutritionLogRepositoryProvider).getLogsForDay(
-        ownerId: ownerId,
-        localDate: localDate,
-      );
-});
-
-final nutritionSummaryForDateProvider =
-    FutureProvider.autoDispose.family<NutritionSummary, String>((ref, localDate) {
-  final ownerId = ref.watch(nutritionOwnerIdProvider);
-  return ref.watch(nutritionLogRepositoryProvider).getDailySummary(
-        ownerId: ownerId,
-        localDate: localDate,
-      );
-});
-
-final nutritionGoalProvider =
-    FutureProvider.autoDispose<NutritionGoal?>((ref) {
+final foodLogsForDateProvider = FutureProvider.autoDispose
+    .family<List<FoodLog>, String>((ref, localDate) {
       final ownerId = ref.watch(nutritionOwnerIdProvider);
-      return ref.watch(nutritionGoalRepositoryProvider).getGoal(ownerId);
+      return ref
+          .watch(nutritionLogRepositoryProvider)
+          .getLogsForDay(ownerId: ownerId, localDate: localDate);
     });
+
+final nutritionSummaryForDateProvider = FutureProvider.autoDispose
+    .family<NutritionSummary, String>((ref, localDate) {
+      final ownerId = ref.watch(nutritionOwnerIdProvider);
+      return ref
+          .watch(nutritionLogRepositoryProvider)
+          .getDailySummary(ownerId: ownerId, localDate: localDate);
+    });
+
+final nutritionGoalProvider = FutureProvider.autoDispose<NutritionGoal?>((ref) {
+  final ownerId = ref.watch(nutritionOwnerIdProvider);
+  return ref.watch(nutritionGoalRepositoryProvider).getGoal(ownerId);
+});
 
 String _localDate(DateTime value) {
   final year = value.year.toString().padLeft(4, '0');
