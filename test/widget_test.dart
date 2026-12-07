@@ -1,10 +1,15 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:nourish/app/nourish_app.dart';
 import 'package:nourish/core/localization/app_localizations.dart';
 
 void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
+
   group('AppLocalizations', () {
     test('provides English strings for the English locale', () {
       const strings = AppLocalizations(Locale('en'));
