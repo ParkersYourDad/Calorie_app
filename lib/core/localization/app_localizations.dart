@@ -17,7 +17,8 @@ class AppLocalizations {
       ? 'مساحة هادئة لعادات صحية تدوم.'
       : 'A calmer space for habits that last.';
   String get language => isArabic ? 'English' : 'العربية';
-  String get phaseLabel => isArabic ? 'الأساس جاهز للبناء' : 'A thoughtful foundation';
+  String get phaseLabel =>
+      isArabic ? 'الأساس جاهز للبناء' : 'A thoughtful foundation';
   String get streak => isArabic ? 'أيام الاستمرار' : 'Day streak';
   String get week => isArabic ? 'هذا الأسبوع' : 'This week';
   String get logFood => isArabic ? 'تسجيل طعام' : 'Log food';
@@ -38,7 +39,8 @@ class AppLocalizations {
       ? 'لديك حساب بالفعل؟ سجل الدخول'
       : 'Already have an account? Sign in';
   String get signOut => isArabic ? 'تسجيل الخروج' : 'Sign out';
-  String get signedInAs => isArabic ? 'تم تسجيل الدخول باستخدام' : 'Signed in as';
+  String get signedInAs =>
+      isArabic ? 'تم تسجيل الدخول باستخدام' : 'Signed in as';
   String get authNotConfigured => isArabic
       ? 'تسجيل الدخول غير مُعدّ بعد'
       : 'Sign-in is not configured yet';
