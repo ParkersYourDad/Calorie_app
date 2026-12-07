@@ -94,21 +94,20 @@ class PendingOperation {
 /// envelope is written to the app-support directory.
 class LocalOperationQueue {
   LocalOperationQueue({
-    required SecureKeyValueStore secureKeyStore,
+    required this.secureKeyStore,
     Future<Directory> Function()? directoryProvider,
     this.fileName = 'nourish_offline_queue.enc',
-  })  : _secureKeyStore = secureKeyStore,
-        _directoryProvider =
+  }) : _directoryProvider =
             directoryProvider ?? getApplicationSupportDirectory;
 
   static const String _encryptionKeyName =
       'nourish.offline_queue.encryption_key';
   static const int _formatVersion = 1;
 
-  final SecureKeyValueStore _secureKeyStore;
+  final SecureKeyValueStore secureKeyStore;
   final Future<Directory> Function() _directoryProvider;
   final String fileName;
-  final AesGcm _cipher = AesGcm.with256bits();
+  final AesGcm _cipher = const AesGcm.with256bits();
   final Uuid _uuid = Uuid();
 
   Future<SecretKey>? _keyFuture;
@@ -284,7 +283,7 @@ class LocalOperationQueue {
   }
 
   Future<SecretKey> _loadOrCreateKey(File file) async {
-    final storedKey = await _secureKeyStore.read(_encryptionKeyName);
+    final storedKey = await secureKeyStore.read(_encryptionKeyName);
     if (storedKey != null) {
       final keyBytes = base64Url.decode(storedKey);
       if (keyBytes.length != 32) {
@@ -304,7 +303,7 @@ class LocalOperationQueue {
       (_) => Random.secure().nextInt(256),
       growable: false,
     );
-    await _secureKeyStore.write(
+    await secureKeyStore.write(
       _encryptionKeyName,
       base64UrlEncode(keyBytes),
     );
