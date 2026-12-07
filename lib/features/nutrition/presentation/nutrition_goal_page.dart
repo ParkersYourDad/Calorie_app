@@ -84,7 +84,7 @@ class _NutritionGoalPageState extends ConsumerState<NutritionGoalPage> {
                   onPressed: _saving ? null : _save,
                   child: _saving
                       ? const CupertinoActivityIndicator()
-                      : Text(strings.saveFood),
+                      : Text(strings.saveGoal),
                 ),
               ),
             ],
