@@ -17,7 +17,6 @@ Future<void> main() async {
   }
 
   if (AppConfig.isSupabaseConfigured) {
-    const secureStorage = FlutterSecureStorage();
     await Supabase.initialize(
       url: AppConfig.supabaseUrl,
       publishableKey: AppConfig.supabasePublishableKey,
