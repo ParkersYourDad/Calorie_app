@@ -47,6 +47,8 @@ void main() {
     expect(pending, hasLength(1));
     expect(pending.single.payload['foodName'], 'private meal name');
     expect(pending.single.payload['calories'], 420);
+    expect(await queue.pending(ownerId: 'user-2'), isEmpty);
+    expect(await queue.queuedCount(ownerId: 'user-2'), 0);
   });
 
   test('delays retries and increments attempt count', () async {
@@ -83,7 +85,7 @@ void main() {
     );
 
     expect(
-      () => reopenedQueue.pending(),
+      () => reopenedQueue.pending(ownerId: 'user-1'),
       throwsA(isA<StateError>()),
     );
   });
