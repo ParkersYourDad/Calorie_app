@@ -47,6 +47,9 @@ class NourishDatabase {
   }
 
   Future<void> _createSchema(Database db, int version) async {
+    if (version != schemaVersion) {
+      throw StateError('Unsupported database schema version: $version');
+    }
     await db.execute('''
       CREATE TABLE foods (
         id TEXT PRIMARY KEY,
