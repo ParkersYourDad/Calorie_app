@@ -71,7 +71,7 @@ class AppShell extends ConsumerWidget {
                       final selected = navigationShell.currentIndex == index;
                       return Expanded(
                         child: CupertinoButton(
-                          minSize: 48,
+                          minimumSize: const Size(48, 48),
                           padding: const EdgeInsets.symmetric(vertical: 2),
                           onPressed: () => navigationShell.goBranch(
                             index,
@@ -195,7 +195,7 @@ class AppShell extends ConsumerWidget {
                     ),
                   ),
                   CupertinoButton(
-                    minSize: 34,
+                    minimumSize: const Size(34, 34),
                     padding: const EdgeInsets.all(6),
                     onPressed: () => Navigator.of(sheetContext).pop(),
                     child: Icon(
