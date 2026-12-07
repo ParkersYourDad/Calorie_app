@@ -124,7 +124,7 @@ class _FoodTile extends StatelessWidget {
                 borderRadius: BorderRadius.circular(13),
               ),
               child: Icon(
-                CupertinoIcons.leaf,
+                CupertinoIcons.heart,
                 color: CupertinoColors.secondaryLabel.resolveFrom(context),
                 size: 19,
               ),
