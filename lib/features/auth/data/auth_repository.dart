@@ -24,7 +24,7 @@ class AuthRepository {
     return _client.auth.signUp(
       email: email.trim(),
       password: password,
-      options: const AuthOptions(emailRedirectTo: AppConfig.authRedirectUrl),
+      emailRedirectTo: AppConfig.authRedirectUrl,
     );
   }
 
