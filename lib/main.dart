@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app/nourish_app.dart';
 import 'core/config/app_config.dart';
+import 'core/storage/secure_auth_storage.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -20,6 +21,8 @@ Future<void> main() async {
       publishableKey: AppConfig.supabasePublishableKey,
       authOptions: const FlutterAuthClientOptions(
         authFlowType: AuthFlowType.pkce,
+        localStorage: SecureSessionStorage(FlutterSecureStorage()),
+        pkceAsyncStorage: SecurePkceStorage(FlutterSecureStorage()),
       ),
     );
   }
