@@ -8,6 +8,10 @@ import '../core/config/app_config.dart';
 import '../core/localization/app_localizations.dart';
 import '../features/auth/presentation/auth_page.dart';
 import '../features/home/presentation/home_page.dart';
+import '../features/nutrition/domain/entities/food.dart';
+import '../features/nutrition/presentation/food_entry_page.dart';
+import '../features/nutrition/presentation/food_log_composer_page.dart';
+import '../features/nutrition/presentation/food_search_page.dart';
 import '../features/profile/presentation/profile_page.dart';
 import '../features/shell/presentation/app_shell.dart';
 
@@ -17,6 +21,9 @@ abstract final class AppRoutes {
   static const progress = '/progress';
   static const coach = '/coach';
   static const profile = '/profile';
+  static const foodSearch = '/food-search';
+  static const foodEntry = '/food-entry';
+  static const foodLogComposer = '/food-log/compose';
 }
 
 String get _initialLocation {
@@ -66,6 +73,30 @@ final GoRouter appRouter = GoRouter(
       name: 'sign-in',
       pageBuilder: (context, state) =>
           CupertinoPage<void>(key: state.pageKey, child: const AuthPage()),
+    ),
+    GoRoute(
+      path: AppRoutes.foodSearch,
+      name: 'food-search',
+      pageBuilder: (context, state) => CupertinoPage<void>(
+        key: state.pageKey,
+        child: const FoodSearchPage(),
+      ),
+    ),
+    GoRoute(
+      path: AppRoutes.foodEntry,
+      name: 'food-entry',
+      pageBuilder: (context, state) => CupertinoPage<void>(
+        key: state.pageKey,
+        child: const FoodEntryPage(),
+      ),
+    ),
+    GoRoute(
+      path: AppRoutes.foodLogComposer,
+      name: 'food-log-composer',
+      pageBuilder: (context, state) => CupertinoPage<void>(
+        key: state.pageKey,
+        child: FoodLogComposerPage(food: state.extra! as Food),
+      ),
     ),
     StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) =>
