@@ -21,3 +21,15 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# Flutter native build outputs
+**/local.properties
+**/Generated.xcconfig
+**/ephemeral/
+android/.gradle/
+android/captures/
+android/key.properties
+android/app/*.jks
+android/app/*.keystore
+ios/Flutter/.last_build_id
+ios/Runner/GeneratedPluginRegistrant.*
