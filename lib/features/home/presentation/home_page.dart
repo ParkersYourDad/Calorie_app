@@ -151,11 +151,15 @@ class HomePage extends ConsumerWidget {
                           ),
                         ),
                         const Spacer(),
-                        Text(
-                          target == null
-                              ? strings.setGoal
-                              : '${target.toStringAsFixed(0)} kcal',
-                          style: TextStyle(color: muted, fontSize: 12),
+                        CupertinoButton(
+                          padding: EdgeInsets.zero,
+                          onPressed: () => context.push('/nutrition-goal'),
+                          child: Text(
+                            target == null
+                                ? strings.setGoal
+                                : strings.edit,
+                            style: TextStyle(color: muted, fontSize: 12),
+                          ),
                         ),
                       ],
                     ),
