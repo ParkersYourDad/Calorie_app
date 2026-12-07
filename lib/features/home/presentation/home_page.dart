@@ -65,7 +65,7 @@ class HomePage extends ConsumerWidget {
               ),
               CupertinoButton(
                 padding: const EdgeInsets.symmetric(horizontal: 4),
-                minSize: 36,
+                minimumSize: const Size(36, 36),
                 onPressed: () =>
                     ref.read(appSettingsProvider.notifier).toggleLocale(),
                 child: Text(
