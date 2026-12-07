@@ -26,7 +26,7 @@ class AppShell extends ConsumerWidget {
     final icons = [
       CupertinoIcons.house,
       CupertinoIcons.chart_bar,
-      CupertinoIcons.sparkles,
+      CupertinoIcons.lightbulb,
       CupertinoIcons.person_crop_circle,
     ];
 
