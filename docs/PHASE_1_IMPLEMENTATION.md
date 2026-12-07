@@ -17,6 +17,7 @@
 - Localized 2×2 Fast Action menu with the four approved destinations.
 - Supabase email/password repository, sign-in/create-account UI, session-aware route guard, and sign-out.
 - Compile-time Supabase URL/publishable-key configuration; no service-role key in the app.
+- Supabase session and PKCE verifier stored with platform secure storage; Android backup disabled and minSdk set to 24 by the native bootstrap script.
 - `nourish://auth-callback` deep-link setup script for generated Android and iOS runners.
 - Widget tests for localization, RTL/FAB positioning, navigation, and the Fast Action menu.
 - GitHub Actions jobs for formatting, analysis, tests, Android debug build, and iOS simulator build.
