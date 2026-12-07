@@ -166,7 +166,7 @@ class FoodRepository {
   }
 
   static void _validateNutrition(NutritionFacts nutrition) {
-    final values = [
+    final List<double?> values = [
       nutrition.caloriesKcal,
       nutrition.proteinGrams,
       nutrition.carbohydrateGrams,
