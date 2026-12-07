@@ -2,7 +2,7 @@
 
 A mobile-first nutrition and wellbeing companion for iOS and Android.
 
-> **Project status:** Phase 1 — mobile foundation in progress on `phase-1/mobile-foundation`. Product features are not implemented yet.
+> **Project status:** Phase 1 and Phase 2 implementation are in progress on `phase-1/mobile-foundation` and `phase-2/nutrition-mvp`.
 
 ## Product direction
 
@@ -33,7 +33,7 @@ Start with:
 
 ## Current milestone
 
-Phase 0 established the product and engineering baseline. Phase 1 is building the Flutter mobile shell and shared foundations before product features begin. See [Phase 1 implementation notes](docs/PHASE_1_IMPLEMENTATION.md).
+Phase 0 established the product and engineering baseline. Phase 1 provides the Flutter mobile foundation; Phase 2 adds local-first nutrition logging. See [Phase 1 implementation](docs/PHASE_1_IMPLEMENTATION.md) and [Phase 2 implementation](docs/PHASE_2_IMPLEMENTATION.md).
 
 ## Running locally
 
