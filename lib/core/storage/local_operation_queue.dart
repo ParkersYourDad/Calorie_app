@@ -119,6 +119,7 @@ class LocalOperationQueue {
     required Map<String, Object?> payload,
     String? idempotencyKey,
   }) {
+    _validateOwnerId(ownerId);
     return _exclusive(() async {
       final operations = await _readAll();
       final id = idempotencyKey ?? _uuid.v4();
@@ -150,6 +151,7 @@ class LocalOperationQueue {
     DateTime? now,
     int limit = 50,
   }) {
+    _validateOwnerId(ownerId);
     return _exclusive(() async {
       if (limit <= 0) return <PendingOperation>[];
 
@@ -172,6 +174,7 @@ class LocalOperationQueue {
   }
 
   Future<int> queuedCount({required String ownerId}) {
+    _validateOwnerId(ownerId);
     return _exclusive(() async {
       final operations = await _readAll();
       return operations
@@ -181,6 +184,7 @@ class LocalOperationQueue {
   }
 
   Future<void> markSynced(String id, {required String ownerId}) {
+    _validateOwnerId(ownerId);
     return _exclusive(() async {
       final operations = await _readAll();
       final originalLength = operations.length;
@@ -197,6 +201,7 @@ class LocalOperationQueue {
     required String ownerId,
     required DateTime retryAt,
   }) {
+    _validateOwnerId(ownerId);
     return _exclusive(() async {
       final operations = await _readAll();
       final index = operations.indexWhere(
@@ -215,6 +220,7 @@ class LocalOperationQueue {
   }
 
   Future<void> clearForOwner(String ownerId) {
+    _validateOwnerId(ownerId);
     return _exclusive(() async {
       final operations = await _readAll();
       operations.removeWhere((operation) => operation.ownerId == ownerId);
@@ -303,6 +309,12 @@ class LocalOperationQueue {
       base64UrlEncode(keyBytes),
     );
     return SecretKey(keyBytes);
+  }
+
+  void _validateOwnerId(String ownerId) {
+    if (ownerId.trim().isEmpty) {
+      throw ArgumentError.value(ownerId, 'ownerId', 'must not be empty');
+    }
   }
 
   Future<File> _queueFile() async {
