@@ -28,8 +28,9 @@ class _HomePageState extends ConsumerState<HomePage> {
     final muted = isDark ? const Color(0xFFAAA9A3) : AppColors.muted;
     final surface = isDark ? AppColors.darkSurface : AppColors.surface;
     final border = isDark ? AppColors.darkBorder : AppColors.border;
-    final selectedDay = _localDate(_selectedDate);
-    final isToday = _sameDay(_selectedDate, DateTime.now());
+    final selectedDate = ref.watch(selectedNutritionDateProvider);
+    final selectedDay = _localDate(selectedDate);
+    final isToday = _sameDay(selectedDate, DateTime.now());
     final summary = ref.watch(nutritionSummaryForDateProvider(selectedDay));
     final logs = ref.watch(foodLogsForDateProvider(selectedDay));
     final goal = ref.watch(nutritionGoalProvider);
@@ -91,19 +92,20 @@ class _HomePageState extends ConsumerState<HomePage> {
           const SizedBox(height: 22),
           _WeekStrip(
             strings: strings,
-            selectedDate: _selectedDate,
+            selectedDate: selectedDate,
             surface: surface,
             border: border,
             textColor: textColor,
             muted: muted,
-            onSelect: (date) => setState(() => _selectedDate = date),
+            onSelect: (date) =>
+                ref.read(selectedNutritionDateProvider.notifier).select(date),
           ),
           const SizedBox(height: 26),
           Row(
             children: [
               Expanded(
                 child: Text(
-                  isToday ? strings.today : _displayDate(_selectedDate),
+                  isToday ? strings.today : _displayDate(selectedDate),
                   style: TextStyle(
                     color: textColor,
                     fontSize: 27,
