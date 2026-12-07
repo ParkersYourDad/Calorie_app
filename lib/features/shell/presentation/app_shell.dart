@@ -160,8 +160,8 @@ class AppShell extends ConsumerWidget {
     final border = isDark ? AppColors.darkBorder : AppColors.border;
     final actions = [
       (strings.logFood, CupertinoIcons.camera, 'food'),
-      (strings.logWorkout, CupertinoIcons.figure.run, 'workout'),
-      (strings.activity, CupertinoIcons.waveform_path, 'activity'),
+      (strings.logWorkout, CupertinoIcons.bolt, 'workout'),
+      (strings.activity, CupertinoIcons.chart_bar, 'activity'),
       (strings.foodDatabase, CupertinoIcons.book, 'database'),
     ];
 
