@@ -4,9 +4,9 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/router.dart';
 import '../../../../core/localization/app_localizations.dart';
-import '../../application/nutrition_providers.dart';
-import '../../domain/entities/food.dart';
-import '../../domain/entities/food_log.dart';
+import '../application/nutrition_providers.dart';
+import '../domain/entities/food.dart';
+import '../domain/entities/food_log.dart';
 
 class FoodLogComposerPage extends ConsumerStatefulWidget {
   const FoodLogComposerPage({required this.food, super.key});
