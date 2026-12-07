@@ -4,8 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/router.dart';
 import '../../../../core/localization/app_localizations.dart';
-import '../../application/nutrition_providers.dart';
-import '../../domain/entities/nutrition_facts.dart';
+import '../application/nutrition_providers.dart';
+import '../domain/entities/nutrition_facts.dart';
 
 class FoodEntryPage extends ConsumerStatefulWidget {
   const FoodEntryPage({super.key});
@@ -208,7 +208,7 @@ class _FoodEntryPageState extends ConsumerState<FoodEntryPage> {
 
       if (!mounted) return;
       ref.invalidate(foodSearchProvider(''));
-      context.push(AppRoutes.foodLogComposer, extra: food);
+      await context.push(AppRoutes.foodLogComposer, extra: food);
     } catch (error) {
       if (mounted) await _showError(error.toString());
     } finally {
