@@ -29,13 +29,13 @@ void main() {
       'calories': 420,
     };
 
-    final firstId = await queue.enqueue(payload, idempotencyKey: 'operation-1');
+    final firstId = await queue.enqueue(ownerId: 'user-1', payload: payload, idempotencyKey: 'operation-1');
     final duplicateId =
-        await queue.enqueue(payload, idempotencyKey: 'operation-1');
+        await queue.enqueue(ownerId: 'user-1', payload: payload, idempotencyKey: 'operation-1');
 
     expect(firstId, 'operation-1');
     expect(duplicateId, firstId);
-    expect(await queue.queuedCount(), 1);
+    expect(await queue.queuedCount(ownerId: 'user-1'), 1);
 
     final file = File(
       '${temporaryDirectory.path}/nourish_offline_queue.enc',
@@ -43,38 +43,38 @@ void main() {
     final encryptedContents = await file.readAsString();
     expect(encryptedContents, isNot(contains('private meal name')));
 
-    final pending = await queue.pending();
+    final pending = await queue.pending(ownerId: 'user-1');
     expect(pending, hasLength(1));
     expect(pending.single.payload['foodName'], 'private meal name');
     expect(pending.single.payload['calories'], 420);
   });
 
   test('delays retries and increments attempt count', () async {
-    final id = await queue.enqueue(const {'type': 'activity_log'});
+    final id = await queue.enqueue(ownerId: 'user-1', payload: const {'type': 'activity_log'});
     final now = DateTime.utc(2026, 12, 7, 10);
     final retryAt = now.add(const Duration(minutes: 30));
 
-    await queue.scheduleRetry(id, retryAt: retryAt);
+    await queue.scheduleRetry(id, ownerId: 'user-1', retryAt: retryAt);
 
-    expect(await queue.pending(now: now), isEmpty);
+    expect(await queue.pending(ownerId: 'user-1', now: now), isEmpty);
 
-    final due = await queue.pending(now: retryAt);
+    final due = await queue.pending(ownerId: 'user-1', now: retryAt);
     expect(due, hasLength(1));
     expect(due.single.attemptCount, 1);
     expect(due.single.nextAttemptAt, retryAt);
   });
 
   test('removes an operation after successful sync', () async {
-    final id = await queue.enqueue(const {'type': 'hydration_log'});
+    final id = await queue.enqueue(ownerId: 'user-1', payload: const {'type': 'hydration_log'});
 
-    await queue.markSynced(id);
+    await queue.markSynced(id, ownerId: 'user-1');
 
-    expect(await queue.queuedCount(), 0);
-    expect(await queue.pending(), isEmpty);
+    expect(await queue.queuedCount(ownerId: 'user-1'), 0);
+    expect(await queue.pending(ownerId: 'user-1'), isEmpty);
   });
 
   test('refuses to overwrite encrypted data if the key is missing', () async {
-    await queue.enqueue(const {'type': 'private_record'});
+    await queue.enqueue(ownerId: 'user-1', payload: const {'type': 'private_record'});
     await secureKeyStore.delete('nourish.offline_queue.encryption_key');
 
     final reopenedQueue = LocalOperationQueue(
@@ -92,12 +92,12 @@ void main() {
     final ids = await Future.wait(
       List.generate(
         12,
-        (index) => queue.enqueue({'sequence': index}),
+        (index) => queue.enqueue(ownerId: 'user-1', payload: {'sequence': index}),
       ),
     );
 
     expect(ids.toSet(), hasLength(12));
-    expect(await queue.queuedCount(), 12);
+    expect(await queue.queuedCount(ownerId: 'user-1'), 12);
   });
 }
 
