@@ -3,6 +3,7 @@
 
 from pathlib import Path
 import plistlib
+import re
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,6 +31,11 @@ def configure_android() -> None:
     )
     if activity is None:
         raise SystemExit("Could not find MainActivity in Android manifest.")
+
+    application = root.find("application")
+    if application is None:
+        raise SystemExit("Could not find application in Android manifest.")
+    application.set(f"{{{ANDROID_NS}}}allowBackup", "false")
 
     for intent_filter in activity.findall("intent-filter"):
         data = intent_filter.find("data")
@@ -62,6 +68,31 @@ def configure_android() -> None:
         },
     )
     tree.write(manifest, encoding="utf-8", xml_declaration=True)
+
+    gradle_kts = ROOT / "android/app/build.gradle.kts"
+    gradle_groovy = ROOT / "android/app/build.gradle"
+    gradle_file = gradle_kts if gradle_kts.exists() else gradle_groovy
+    if not gradle_file.exists():
+        raise SystemExit("Could not find Android app Gradle configuration.")
+
+    gradle_source = gradle_file.read_text(encoding="utf-8")
+    if gradle_file.suffix == ".kts":
+        updated_source, replacements = re.subn(
+            r"minSdk\\s*=\\s*flutter\\.minSdkVersion",
+            "minSdk = 23",
+            gradle_source,
+            count=1,
+        )
+    else:
+        updated_source, replacements = re.subn(
+            r"minSdkVersion\\s+flutter\\.minSdkVersion",
+            "minSdkVersion 23",
+            gradle_source,
+            count=1,
+        )
+    if replacements == 0 and "minSdk = 23" not in gradle_source:
+        raise SystemExit("Could not set Android minSdk to 23.")
+    gradle_file.write_text(updated_source, encoding="utf-8")
 
 
 def configure_ios() -> None:
