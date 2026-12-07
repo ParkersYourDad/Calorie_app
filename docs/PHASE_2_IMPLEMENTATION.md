@@ -13,7 +13,7 @@
 - Daily nutrition summary: energy, protein, carbohydrates, fat, fiber, sugar, and sodium.
 - Editable nutrition goals.
 - Home dashboard backed by the local repository.
-- Offline-first persistence; pending remote writes use the encrypted Phase 1 operation queue.
+- Offline-first persistence; records remain marked local-only until the remote schema and sync coordinator are deployed. The encrypted Phase 1 queue is reserved for pending remote writes.
 
 ## Explicitly deferred
 
