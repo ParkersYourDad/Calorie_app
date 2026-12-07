@@ -52,6 +52,13 @@ class AppShell extends ConsumerWidget {
                   border: Border.all(
                     color: isDark ? AppColors.darkBorder : AppColors.border,
                   ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: const Color(0xFF000000).withValues(alpha: 0.07),
+                      blurRadius: 22,
+                      offset: const Offset(0, 7),
+                    ),
+                  ],
                 ),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
@@ -106,6 +113,7 @@ class AppShell extends ConsumerWidget {
               ),
             ),
           ),
+          // The FAB is intentionally anchored to the physical right in RTL too.
           Positioned(
             right: 22,
             bottom: 92,
@@ -113,13 +121,20 @@ class AppShell extends ConsumerWidget {
               top: false,
               child: CupertinoButton(
                 padding: EdgeInsets.zero,
-                onPressed: () => _showQuickActions(context),
+                onPressed: () => _showQuickActions(context, strings, isDark),
                 child: Container(
                   width: 56,
                   height: 56,
                   decoration: BoxDecoration(
                     color: foreground,
                     shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xFF000000).withValues(alpha: 0.16),
+                        blurRadius: 16,
+                        offset: const Offset(0, 6),
+                      ),
+                    ],
                   ),
                   child: Icon(
                     CupertinoIcons.add,
@@ -135,33 +150,134 @@ class AppShell extends ConsumerWidget {
     );
   }
 
-  void _showQuickActions(BuildContext context) {
+  void _showQuickActions(
+    BuildContext context,
+    AppLocalizations strings,
+    bool isDark,
+  ) {
+    final foreground = isDark ? AppColors.darkInk : AppColors.ink;
+    final surface = isDark ? AppColors.darkSurface : AppColors.surface;
+    final border = isDark ? AppColors.darkBorder : AppColors.border;
+    final actions = [
+      (strings.logFood, CupertinoIcons.camera, 'food'),
+      (strings.logWorkout, CupertinoIcons.figure.run, 'workout'),
+      (strings.activity, CupertinoIcons.waveform_path, 'activity'),
+      (strings.foodDatabase, CupertinoIcons.book, 'database'),
+    ];
+
     showCupertinoModalPopup<void>(
       context: context,
-      builder: (context) => CupertinoActionSheet(
-        title: const Text('Quick actions'),
+      barrierColor: const Color(0x66000000),
+      builder: (sheetContext) => SafeArea(
+        top: false,
+        child: Container(
+          margin: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+          padding: const EdgeInsets.fromLTRB(18, 18, 18, 14),
+          decoration: BoxDecoration(
+            color: surface,
+            borderRadius: BorderRadius.circular(28),
+            border: Border.all(color: border),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      strings.quickActions,
+                      style: TextStyle(
+                        color: foreground,
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                  CupertinoButton(
+                    minSize: 34,
+                    padding: const EdgeInsets.all(6),
+                    onPressed: () => Navigator.of(sheetContext).pop(),
+                    child: Icon(
+                      CupertinoIcons.xmark,
+                      size: 17,
+                      color: foreground,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: actions.length,
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  mainAxisSpacing: 10,
+                  crossAxisSpacing: 10,
+                  childAspectRatio: 1.65,
+                ),
+                itemBuilder: (context, index) {
+                  final action = actions[index];
+                  return CupertinoButton(
+                    padding: EdgeInsets.zero,
+                    onPressed: () {
+                      Navigator.of(sheetContext).pop();
+                      _showComingSoon(context, strings, action.$1);
+                    },
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: isDark
+                            ? const Color(0xFF252522)
+                            : const Color(0xFFF4F4F1),
+                        borderRadius: BorderRadius.circular(18),
+                        border: Border.all(color: border),
+                      ),
+                      padding: const EdgeInsets.all(14),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Icon(action.$2, color: foreground, size: 21),
+                          Text(
+                            action.$1,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            textAlign: TextAlign.start,
+                            style: TextStyle(
+                              color: foreground,
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showComingSoon(
+    BuildContext context,
+    AppLocalizations strings,
+    String action,
+  ) {
+    showCupertinoDialog<void>(
+      context: context,
+      builder: (dialogContext) => CupertinoAlertDialog(
+        title: Text(action),
+        content: Text(strings.comingSoon),
         actions: [
-          CupertinoActionSheetAction(
-            onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Log food'),
-          ),
-          CupertinoActionSheetAction(
-            onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Log workout'),
-          ),
-          CupertinoActionSheetAction(
-            onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Activity'),
-          ),
-          CupertinoActionSheetAction(
-            onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Food database'),
+          CupertinoDialogAction(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: Text(strings.close),
           ),
         ],
-        cancelButton: CupertinoActionSheetAction(
-          onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
-        ),
       ),
     );
   }
