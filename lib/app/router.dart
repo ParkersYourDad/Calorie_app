@@ -1,20 +1,39 @@
 import 'package:flutter/cupertino.dart';
 import 'package:go_router/go_router.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../core/config/app_config.dart';
 import '../core/localization/app_localizations.dart';
+import '../features/auth/presentation/auth_page.dart';
 import '../features/home/presentation/home_page.dart';
 import '../features/shell/presentation/app_shell.dart';
 
 abstract final class AppRoutes {
+  static const signIn = '/sign-in';
   static const home = '/home';
   static const progress = '/progress';
   static const coach = '/coach';
   static const profile = '/profile';
 }
 
+String get _initialLocation {
+  if (!AppConfig.isSupabaseConfigured) return AppRoutes.home;
+  return Supabase.instance.client.auth.currentSession == null
+      ? AppRoutes.signIn
+      : AppRoutes.home;
+}
+
 final GoRouter appRouter = GoRouter(
-  initialLocation: AppRoutes.home,
+  initialLocation: _initialLocation,
   routes: [
+    GoRoute(
+      path: AppRoutes.signIn,
+      name: 'sign-in',
+      pageBuilder: (context, state) => CupertinoPage<void>(
+        key: state.pageKey,
+        child: const AuthPage(),
+      ),
+    ),
     StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) =>
           AppShell(navigationShell: navigationShell),
