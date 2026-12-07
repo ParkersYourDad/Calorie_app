@@ -50,8 +50,6 @@ jobs:
         run: flutter test --reporter expanded
       - name: Generate native runners
         run: bash tool/bootstrap_platforms.sh
-      - name: Build Android debug APK
-        run: flutter build apk --debug
       - name: Commit generated runners, lockfile, and formatted sources
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         run: |
@@ -70,6 +68,8 @@ jobs:
             git commit -m 'chore(phase-1): add native runners and lock dependencies'
             git push origin "HEAD:${GITHUB_HEAD_REF}"
           fi
+      - name: Build Android debug APK
+        run: flutter build apk --debug
 
   ios:
     if: github.event_name != 'push'
