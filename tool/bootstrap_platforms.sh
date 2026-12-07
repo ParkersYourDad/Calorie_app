@@ -11,3 +11,5 @@ flutter create \
   --org com.nourishapp \
   --project-name nourish \
   .
+
+python3 tool/configure_deep_links.py
