@@ -107,8 +107,8 @@ class LocalOperationQueue {
   final SecureKeyValueStore secureKeyStore;
   final Future<Directory> Function() _directoryProvider;
   final String fileName;
-  final AesGcm _cipher = const AesGcm.with256bits();
-  final Uuid _uuid = Uuid();
+  final AesGcm _cipher = AesGcm.with256bits();
+  final Uuid _uuid = const Uuid();
 
   Future<SecretKey>? _keyFuture;
   Future<void> _tail = Future<void>.value();
