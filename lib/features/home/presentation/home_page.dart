@@ -9,15 +9,8 @@ import '../../../core/theme/app_colors.dart';
 import '../../nutrition/application/nutrition_providers.dart';
 import '../../nutrition/domain/entities/food_log.dart';
 
-class HomePage extends ConsumerStatefulWidget {
+class HomePage extends ConsumerWidget {
   const HomePage({super.key});
-
-  @override
-  ConsumerState<HomePage> createState() => _HomePageState();
-}
-
-class _HomePageState extends ConsumerState<HomePage> {
-  DateTime _selectedDate = DateTime.now();
 
   @override
   Widget build(BuildContext context) {
