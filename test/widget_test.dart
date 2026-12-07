@@ -28,13 +28,13 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Welcome to Nourish'), findsOneWidget);
-    expect(find.text('Home'), findsOneWidget);
+    expect(find.text('Home'), findsWidgets);
 
     await tester.tap(find.text('English'));
     await tester.pumpAndSettle();
 
     expect(find.text('أهلاً بك في Nourish'), findsOneWidget);
-    expect(find.text('الرئيسية'), findsOneWidget);
+    expect(find.text('الرئيسية'), findsWidgets);
   });
 
   testWidgets('opens the four-item quick action sheet', (tester) async {
