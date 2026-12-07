@@ -160,11 +160,14 @@ class HomePage extends ConsumerWidget {
                     const SizedBox(height: 14),
                     ClipRRect(
                       borderRadius: BorderRadius.circular(8),
-                      child: LinearProgressIndicator(
-                        value: progress,
-                        minHeight: 7,
-                        backgroundColor: border,
-                        valueColor: AlwaysStoppedAnimation<Color>(textColor),
+                      child: Container(
+                        height: 7,
+                        color: border,
+                        alignment: AlignmentDirectional.centerStart,
+                        child: FractionallySizedBox(
+                          widthFactor: progress,
+                          child: Container(color: textColor),
+                        ),
                       ),
                     ),
                     const SizedBox(height: 14),
