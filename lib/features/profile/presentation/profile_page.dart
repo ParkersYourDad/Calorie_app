@@ -23,45 +23,45 @@ class ProfilePage extends ConsumerWidget {
 
     return SafeArea(
       child: ListView(
-          padding: const EdgeInsets.fromLTRB(24, 24, 24, 140),
-          children: [
+        padding: const EdgeInsets.fromLTRB(24, 24, 24, 140),
+        children: [
+          Text(
+            strings.profile,
+            style: TextStyle(
+              color: foreground,
+              fontSize: 30,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 28),
+          if (user != null) ...[
             Text(
-              strings.profile,
-              style: TextStyle(
-                color: foreground,
-                fontSize: 30,
-                fontWeight: FontWeight.w700,
+              strings.signedInAs,
+              style: TextStyle(color: muted, fontSize: 13),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              user.email ?? '',
+              style: TextStyle(color: foreground, fontSize: 16),
+            ),
+            const SizedBox(height: 24),
+            CupertinoButton(
+              color: isDark ? AppColors.darkSurface : AppColors.surface,
+              onPressed: () async {
+                await ref.read(authRepositoryProvider).signOut();
+                if (context.mounted) context.go('/sign-in');
+              },
+              child: Text(
+                strings.signOut,
+                style: TextStyle(color: foreground),
               ),
             ),
-            const SizedBox(height: 28),
-            if (user != null) ...[
-              Text(
-                strings.signedInAs,
-                style: TextStyle(color: muted, fontSize: 13),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                user.email ?? '',
-                style: TextStyle(color: foreground, fontSize: 16),
-              ),
-              const SizedBox(height: 24),
-              CupertinoButton(
-                color: isDark ? AppColors.darkSurface : AppColors.surface,
-                onPressed: () async {
-                  await ref.read(authRepositoryProvider).signOut();
-                  if (context.mounted) context.go('/sign-in');
-                },
-                child: Text(
-                  strings.signOut,
-                  style: TextStyle(color: foreground),
-                ),
-              ),
-            ] else
-              Text(
-                strings.authNotConfigured,
-                style: TextStyle(color: muted),
-              ),
-          ],
+          ] else
+            Text(
+              strings.authNotConfigured,
+              style: TextStyle(color: muted),
+            ),
+        ],
       ),
     );
   }
