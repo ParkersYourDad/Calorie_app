@@ -112,7 +112,7 @@ class HomePage extends ConsumerWidget {
               final target = goal.asData?.value?.caloriesKcal;
               final progress = target == null || target <= 0
                   ? 0.0
-                  : (value.caloriesKcal / target).clamp(0.0, 1.0);
+                  : (value.caloriesKcal / target).clamp(0.0, 1.0).toDouble();
               return Container(
                 padding: const EdgeInsets.all(22),
                 decoration: BoxDecoration(
