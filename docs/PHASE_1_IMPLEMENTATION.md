@@ -18,6 +18,7 @@
 - Supabase email/password repository, sign-in/create-account UI, session-aware route guard, and sign-out.
 - Compile-time Supabase URL/publishable-key configuration; no service-role key in the app.
 - Supabase session and PKCE verifier stored with platform secure storage; Android backup disabled and minSdk set to 24 by the native bootstrap script.
+- Encrypted offline operation queue using AES-256-GCM, a secure-storage key, idempotency, retry scheduling, and fail-closed key-loss behavior.
 - `nourish://auth-callback` deep-link setup script for generated Android and iOS runners.
 - Widget tests for localization, RTL/FAB positioning, navigation, and the Fast Action menu.
 - GitHub Actions jobs for formatting, analysis, tests, Android debug build, and iOS simulator build.
@@ -65,4 +66,4 @@ Add `nourish://auth-callback` to the Supabase Auth redirect allow list. Never pa
 - [ ] Fast Action menu opens, dismisses by backdrop/back/close, and does not cover navigation.
 - [ ] Auth sign-up, sign-in, email confirmation, session restore, and sign-out pass against an active Supabase project.
 - [ ] Safe-area and keyboard layouts are checked on compact and large devices.
-- [ ] Durable local database/offline behavior is designed before health records are persisted.
+- [ ] A queryable local domain data store and migrations are selected before health records are persisted.
