@@ -291,6 +291,13 @@ class HomePage extends ConsumerWidget {
                           border: border,
                           textColor: textColor,
                           muted: muted,
+                          onItemAction: (item) => _showItemActions(
+                            context,
+                            ref,
+                            item,
+                            selectedDay,
+                            strings,
+                          ),
                         ),
                       ),
                     )
@@ -447,6 +454,7 @@ class _MealCard extends StatelessWidget {
     required this.border,
     required this.textColor,
     required this.muted,
+    required this.onItemAction,
   });
 
   final FoodLog log;
@@ -455,6 +463,7 @@ class _MealCard extends StatelessWidget {
   final Color border;
   final Color textColor;
   final Color muted;
+  final ValueChanged<FoodLogItem> onItemAction;
 
   @override
   Widget build(BuildContext context) {
@@ -524,6 +533,16 @@ class _MealCard extends StatelessWidget {
                       fontSize: 12,
                     ),
                   ),
+                  CupertinoButton(
+                    padding: EdgeInsets.zero,
+                    minimumSize: const Size(30, 30),
+                    onPressed: () => onItemAction(item),
+                    child: Icon(
+                      CupertinoIcons.ellipsis,
+                      color: muted,
+                      size: 17,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -532,6 +551,130 @@ class _MealCard extends StatelessWidget {
       ),
     );
   }
+}
+
+
+void _showItemActions(
+  BuildContext context,
+  WidgetRef ref,
+  FoodLogItem item,
+  String localDate,
+  AppLocalizations strings,
+) {
+  showCupertinoModalPopup<void>(
+    context: context,
+    builder: (sheetContext) => CupertinoActionSheet(
+      actions: [
+        CupertinoActionSheetAction(
+          onPressed: () {
+            Navigator.of(sheetContext).pop();
+            _showQuantityDialog(context, ref, item, localDate, strings);
+          },
+          child: Text(strings.edit),
+        ),
+        CupertinoActionSheetAction(
+          isDestructiveAction: true,
+          onPressed: () {
+            Navigator.of(sheetContext).pop();
+            _confirmDeleteItem(context, ref, item, localDate, strings);
+          },
+          child: Text(strings.delete),
+        ),
+      ],
+      cancelButton: CupertinoActionSheetAction(
+        onPressed: () => Navigator.of(sheetContext).pop(),
+        child: Text(strings.cancel),
+      ),
+    ),
+  );
+}
+
+Future<void> _showQuantityDialog(
+  BuildContext context,
+  WidgetRef ref,
+  FoodLogItem item,
+  String localDate,
+  AppLocalizations strings,
+) async {
+  final controller = TextEditingController(
+    text: item.quantity.toStringAsFixed(1),
+  );
+  try {
+    final confirmed = await showCupertinoDialog<bool>(
+      context: context,
+      builder: (dialogContext) => CupertinoAlertDialog(
+        title: Text(strings.quantity),
+        content: Padding(
+          padding: const EdgeInsets.only(top: 12),
+          child: CupertinoTextField(
+            controller: controller,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          ),
+        ),
+        actions: [
+          CupertinoDialogAction(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(strings.cancel),
+          ),
+          CupertinoDialogAction(
+            onPressed: () {
+              final quantity = double.tryParse(controller.text.trim());
+              if (quantity == null || !quantity.isFinite || quantity <= 0) {
+                return;
+              }
+              Navigator.of(dialogContext).pop(true);
+            },
+            child: Text(strings.saveFood),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    final quantity = double.parse(controller.text.trim());
+    await ref.read(nutritionLogRepositoryProvider).updateItemQuantity(
+          ownerId: ref.read(nutritionOwnerIdProvider),
+          itemId: item.id,
+          quantity: quantity,
+        );
+    ref.invalidate(nutritionSummaryForDateProvider(localDate));
+    ref.invalidate(foodLogsForDateProvider(localDate));
+  } finally {
+    controller.dispose();
+  }
+}
+
+Future<void> _confirmDeleteItem(
+  BuildContext context,
+  WidgetRef ref,
+  FoodLogItem item,
+  String localDate,
+  AppLocalizations strings,
+) async {
+  final confirmed = await showCupertinoDialog<bool>(
+    context: context,
+    builder: (dialogContext) => CupertinoAlertDialog(
+      title: Text(strings.delete),
+      content: Text(strings.confirmDeleteItem),
+      actions: [
+        CupertinoDialogAction(
+          onPressed: () => Navigator.of(dialogContext).pop(false),
+          child: Text(strings.cancel),
+        ),
+        CupertinoDialogAction(
+          isDestructiveAction: true,
+          onPressed: () => Navigator.of(dialogContext).pop(true),
+          child: Text(strings.delete),
+        ),
+      ],
+    ),
+  );
+  if (confirmed != true) return;
+  await ref.read(nutritionLogRepositoryProvider).deleteItem(
+        ownerId: ref.read(nutritionOwnerIdProvider),
+        itemId: item.id,
+      );
+  ref.invalidate(nutritionSummaryForDateProvider(localDate));
+  ref.invalidate(foodLogsForDateProvider(localDate));
 }
 
 class _LoadingCard extends StatelessWidget {
