@@ -166,6 +166,7 @@ class NourishDatabase {
       switch (version) {
         case 1:
           await _createSchema(db, version);
+          break;
         default:
           throw UnsupportedError(
             'Missing database migration for schema version $version.',
