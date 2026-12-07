@@ -71,6 +71,8 @@ class AppLocalizations {
       ? 'رحلتك اليومية تبدأ بخطوة بسيطة.'
       : 'Your everyday wellbeing, one small step at a time.';
 
+  String get nutritionSummary =>
+      isArabic ? 'القيم الغذائية' : 'Nutrition facts';
   String get foodSearch => isArabic ? 'البحث عن الطعام' : 'Find food';
   String get searchFoods =>
       isArabic ? 'ابحث عن طعام أو علامة تجارية' : 'Search foods or brands';
