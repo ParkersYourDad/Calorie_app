@@ -37,36 +37,39 @@ def configure_android() -> None:
         raise SystemExit("Could not find application in Android manifest.")
     application.set(f"{{{ANDROID_NS}}}allowBackup", "false")
 
-    for intent_filter in activity.findall("intent-filter"):
-        data = intent_filter.find("data")
-        if data is not None and data.get(f"{{{ANDROID_NS}}}scheme") == SCHEME:
-            return
-
-    intent_filter = ET.SubElement(activity, "intent-filter")
-    ET.SubElement(
-        intent_filter,
-        "action",
-        {activity_name: "android.intent.action.VIEW"},
+    has_deep_link = any(
+        data is not None
+        and data.get(f"{{{ANDROID_NS}}}scheme") == SCHEME
+        and data.get(f"{{{ANDROID_NS}}}host") == HOST
+        for intent_filter in activity.findall("intent-filter")
+        for data in [intent_filter.find("data")]
     )
-    category_name = f"{{{ANDROID_NS}}}name"
-    ET.SubElement(
-        intent_filter,
-        "category",
-        {category_name: "android.intent.category.DEFAULT"},
-    )
-    ET.SubElement(
-        intent_filter,
-        "category",
-        {category_name: "android.intent.category.BROWSABLE"},
-    )
-    ET.SubElement(
-        intent_filter,
-        "data",
-        {
-            f"{{{ANDROID_NS}}}scheme": SCHEME,
-            f"{{{ANDROID_NS}}}host": HOST,
-        },
-    )
+    if not has_deep_link:
+        intent_filter = ET.SubElement(activity, "intent-filter")
+        ET.SubElement(
+            intent_filter,
+            "action",
+            {activity_name: "android.intent.action.VIEW"},
+        )
+        category_name = f"{{{ANDROID_NS}}}name"
+        ET.SubElement(
+            intent_filter,
+            "category",
+            {category_name: "android.intent.category.DEFAULT"},
+        )
+        ET.SubElement(
+            intent_filter,
+            "category",
+            {category_name: "android.intent.category.BROWSABLE"},
+        )
+        ET.SubElement(
+            intent_filter,
+            "data",
+            {
+                f"{{{ANDROID_NS}}}scheme": SCHEME,
+                f"{{{ANDROID_NS}}}host": HOST,
+            },
+        )
     tree.write(manifest, encoding="utf-8", xml_declaration=True)
 
     gradle_kts = ROOT / "android/app/build.gradle.kts"
@@ -116,7 +119,12 @@ def configure_ios() -> None:
         }
     )
     with info_plist.open("wb") as destination:
-        plistlib.dump(values, destination, fmt=plistlib.FMT_XML, sort_keys=False)
+        plistlib.dump(
+            values,
+            destination,
+            fmt=plistlib.FMT_XML,
+            sort_keys=False,
+        )
 
 
 if __name__ == "__main__":
