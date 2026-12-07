@@ -17,9 +17,7 @@ class NourishApp extends ConsumerWidget {
     return CupertinoApp.router(
       title: 'Nourish',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
-      themeMode: settings.isDarkMode ? ThemeMode.dark : ThemeMode.light,
+      theme: settings.isDarkMode ? AppTheme.dark : AppTheme.light,
       locale: settings.locale,
       supportedLocales: const [Locale('en'), Locale('ar')],
       localizationsDelegates: const [
