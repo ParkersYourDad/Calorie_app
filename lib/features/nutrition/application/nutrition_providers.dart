@@ -65,6 +65,25 @@ final todayNutritionSummaryProvider =
           );
     });
 
+
+final foodLogsForDateProvider =
+    FutureProvider.autoDispose.family<List<FoodLog>, String>((ref, localDate) {
+  final ownerId = ref.watch(nutritionOwnerIdProvider);
+  return ref.watch(nutritionLogRepositoryProvider).getLogsForDay(
+        ownerId: ownerId,
+        localDate: localDate,
+      );
+});
+
+final nutritionSummaryForDateProvider =
+    FutureProvider.autoDispose.family<NutritionSummary, String>((ref, localDate) {
+  final ownerId = ref.watch(nutritionOwnerIdProvider);
+  return ref.watch(nutritionLogRepositoryProvider).getDailySummary(
+        ownerId: ownerId,
+        localDate: localDate,
+      );
+});
+
 final nutritionGoalProvider =
     FutureProvider.autoDispose<NutritionGoal?>((ref) {
       final ownerId = ref.watch(nutritionOwnerIdProvider);
