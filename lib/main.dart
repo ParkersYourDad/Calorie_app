@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app/nourish_app.dart';
@@ -21,10 +21,10 @@ Future<void> main() async {
     await Supabase.initialize(
       url: AppConfig.supabaseUrl,
       publishableKey: AppConfig.supabasePublishableKey,
-      authOptions: FlutterAuthClientOptions(
+      authOptions: const FlutterAuthClientOptions(
         authFlowType: AuthFlowType.pkce,
-        localStorage: SecureSessionStorage(secureStorage),
-        pkceAsyncStorage: SecurePkceStorage(secureStorage),
+        localStorage: SecureSessionStorage(FlutterSecureStorage()),
+        pkceAsyncStorage: SecurePkceStorage(FlutterSecureStorage()),
       ),
     );
   }
