@@ -6,7 +6,7 @@
 ## Implemented
 
 - Flutter/Dart package baseline with compatible, current dependency constraints.
-- Cupertino-first application bootstrap; no Material product widgets or Material design system.
+- Cupertino-first application bootstrap using the official standalone `cupertino_ui` package; no Material product widgets or Material UI dependency.
 - GoRouter stateful shell with four persistent destinations.
 - Handwritten Riverpod settings controller.
 - English/Arabic strings and inherited RTL/LTR direction.
