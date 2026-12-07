@@ -2,9 +2,9 @@ import 'package:sqflite/sqflite.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../../core/storage/nourish_database.dart';
-import '../entities/food.dart';
-import '../entities/food_log.dart';
-import '../entities/nutrition_summary.dart';
+import '../../domain/entities/food.dart';
+import '../../domain/entities/food_log.dart';
+import '../../domain/entities/nutrition_summary.dart';
 
 class NutritionLogRepository {
   const NutritionLogRepository(this._database);
