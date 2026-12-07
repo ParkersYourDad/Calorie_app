@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/cupertino.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -24,8 +26,29 @@ String get _initialLocation {
       : AppRoutes.home;
 }
 
+class _AuthRefreshNotifier extends ChangeNotifier {
+  _AuthRefreshNotifier() {
+    if (AppConfig.isSupabaseConfigured) {
+      _subscription = Supabase.instance.client.auth.onAuthStateChange.listen(
+        (_) => notifyListeners(),
+      );
+    }
+  }
+
+  StreamSubscription<AuthState>? _subscription;
+
+  @override
+  void dispose() {
+    unawaited(_subscription?.cancel());
+    super.dispose();
+  }
+}
+
+final _authRefreshNotifier = _AuthRefreshNotifier();
+
 final GoRouter appRouter = GoRouter(
   initialLocation: _initialLocation,
+  refreshListenable: _authRefreshNotifier,
   redirect: (context, state) {
     if (!AppConfig.isSupabaseConfigured) return null;
 
