@@ -97,8 +97,8 @@ class NourishDatabase {
         local_date TEXT NOT NULL,
         timezone_offset_minutes INTEGER NOT NULL,
         notes TEXT,
-        sync_state TEXT NOT NULL DEFAULT 'pending'
-          CHECK (sync_state IN ('pending', 'synced', 'failed')),
+        sync_state TEXT NOT NULL DEFAULT 'local_only'
+          CHECK (sync_state IN ('local_only', 'pending', 'synced', 'failed')),
         created_at_utc TEXT NOT NULL,
         updated_at_utc TEXT NOT NULL
       )
