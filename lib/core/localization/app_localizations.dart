@@ -60,7 +60,7 @@ class AppLocalizations {
   String get passwordTooShort => isArabic
       ? 'يجب ألا تقل كلمة المرور عن 8 أحرف.'
       : 'Password must be at least 8 characters.';
-  String get monday => isArabic ? 'ن' : 'M';
+  String get monday => isArabic ? 'إ' : 'M';
   String get tuesday => isArabic ? 'ث' : 'T';
   String get wednesday => isArabic ? 'ر' : 'W';
   String get thursday => isArabic ? 'خ' : 'T';
@@ -70,6 +70,60 @@ class AppLocalizations {
   String get homeSubtitle => isArabic
       ? 'رحلتك اليومية تبدأ بخطوة بسيطة.'
       : 'Your everyday wellbeing, one small step at a time.';
+
+  String get nutritionSummary =>
+      isArabic ? 'القيم الغذائية' : 'Nutrition facts';
+  String get foodSearch => isArabic ? 'البحث عن الطعام' : 'Find food';
+  String get searchFoods =>
+      isArabic ? 'ابحث عن طعام أو علامة تجارية' : 'Search foods or brands';
+  String get addFood => isArabic ? 'إضافة طعام' : 'Add food';
+  String get foodName => isArabic ? 'اسم الطعام' : 'Food name';
+  String get brand => isArabic ? 'العلامة التجارية' : 'Brand';
+  String get servingDescription =>
+      isArabic ? 'حجم الحصة' : 'Serving description';
+  String get servingGrams => isArabic ? 'وزن الحصة (جم)' : 'Serving weight (g)';
+  String get calories => isArabic ? 'السعرات (كيلو كالوري)' : 'Calories (kcal)';
+  String get protein => isArabic ? 'البروتين (جم)' : 'Protein (g)';
+  String get carbohydrates => isArabic ? 'الكربوهيدرات (جم)' : 'Carbs (g)';
+  String get fat => isArabic ? 'الدهون (جم)' : 'Fat (g)';
+  String get fiber => isArabic ? 'الألياف (جم)' : 'Fiber (g)';
+  String get sugar => isArabic ? 'السكر (جم)' : 'Sugar (g)';
+  String get sodium => isArabic ? 'الصوديوم (ملجم)' : 'Sodium (mg)';
+  String get quantity => isArabic ? 'الكمية' : 'Quantity';
+  String get mealType => isArabic ? 'الوجبة' : 'Meal';
+  String get breakfast => isArabic ? 'الفطار' : 'Breakfast';
+  String get lunch => isArabic ? 'الغداء' : 'Lunch';
+  String get dinner => isArabic ? 'العشاء' : 'Dinner';
+  String get snack => isArabic ? 'وجبة خفيفة' : 'Snack';
+  String get logMeal => isArabic ? 'تسجيل الوجبة' : 'Log meal';
+  String get saveGoal => isArabic ? 'حفظ الهدف' : 'Save goal';
+  String get saveFood => isArabic ? 'حفظ الطعام' : 'Save food';
+  String get noFoodsYet =>
+      isArabic ? 'لا توجد أطعمة محفوظة بعد' : 'No foods saved yet';
+  String get noSearchResults =>
+      isArabic ? 'لم نعثر على نتائج' : 'No matching foods';
+  String get addYourFirstFood => isArabic
+      ? 'أضف أول طعام لك مع بياناته الغذائية.'
+      : 'Add a food with its nutrition details to get started.';
+  String get today => isArabic ? 'اليوم' : 'Today';
+  String get consumed => isArabic ? 'تم تناوله' : 'Consumed';
+  String get dailyGoal => isArabic ? 'الهدف اليومي' : 'Daily goal';
+  String get setGoal => isArabic ? 'تحديد الهدف' : 'Set a goal';
+  String get meals => isArabic ? 'الوجبات' : 'Meals';
+  String get noMealsYet =>
+      isArabic ? 'لم تسجل أي وجبات اليوم' : 'No meals logged today';
+  String get mealLogged => isArabic ? 'تم تسجيل الوجبة' : 'Meal logged';
+  String get foodSaved => isArabic ? 'تم حفظ الطعام' : 'Food saved';
+  String get localPreview => isArabic ? 'وضع محلي تجريبي' : 'Local preview';
+  String get localPreviewHint => isArabic
+      ? 'البيانات محفوظة على هذا الجهاز فقط حتى يتم ربط الحساب.'
+      : 'Data is stored on this device until an account is connected.';
+  String get edit => isArabic ? 'تعديل' : 'Edit';
+  String get delete => isArabic ? 'حذف' : 'Delete';
+  String get confirmDeleteItem => isArabic
+      ? 'هل تريد حذف هذا العنصر من الوجبة؟'
+      : 'Remove this item from the meal?';
+  String get cancel => isArabic ? 'إلغاء' : 'Cancel';
 
   static AppLocalizations of(BuildContext context) {
     final locale = Localizations.localeOf(context);

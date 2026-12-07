@@ -30,16 +30,17 @@ void main() {
     await tester.pumpWidget(const ProviderScope(child: NourishApp()));
     await tester.pumpAndSettle();
 
-    expect(find.text('Welcome to Nourish'), findsOneWidget);
+    expect(find.text('Nourish'), findsWidgets);
     expect(find.text('Home'), findsWidgets);
+    expect(find.text('Today'), findsWidgets);
 
     await tester.tap(find.text('العربية'));
     await tester.pumpAndSettle();
 
-    expect(find.text('أهلاً بك في Nourish'), findsOneWidget);
     expect(find.text('الرئيسية'), findsWidgets);
+    expect(find.text('اليوم'), findsWidgets);
     expect(
-      Directionality.of(tester.element(find.text('أهلاً بك في Nourish'))),
+      Directionality.of(tester.element(find.text('الرئيسية').first)),
       TextDirection.rtl,
     );
     final fabRect = tester.getRect(find.byIcon(CupertinoIcons.add));

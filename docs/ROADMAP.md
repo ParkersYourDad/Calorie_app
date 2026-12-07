@@ -1,16 +1,16 @@
 # Roadmap
 
-## Phase 0 — Foundation (current)
+## Phase 0 — Foundation (completed)
 Product constitution, requirements, architecture, design direction, engineering guidance, acceptance criteria, risk register, and repository workflow. No feature implementation.
 
-## Phase 1 — Mobile foundation
-Flutter project setup, app bootstrap, routing, Riverpod, design tokens, themes, localization, Supabase auth, and offline persistence foundation.
+## Phase 1 — Mobile foundation (in progress)
+Flutter app bootstrap, Cupertino-first shell, GoRouter, Riverpod, monochrome themes, Arabic/English localization, Supabase auth boundaries, native iOS/Android runners, and CI validation.
 
-## Phase 2 — Nutrition MVP
-Food catalog strategy, search, manual logging, barcode lookup, saved meals, daily diary, nutrient calculations, and goals.
+## Phase 2 — Nutrition MVP (in progress)
+Local SQLite domain store, food search, manual food creation, meal logging, daily diary, nutrient calculations, editable goals, and item edit/delete. Remote sync, licensed catalog ingestion, saved meals, and barcode capture remain gated or deferred.
 
 ## Phase 3 — AI capture
-Food photo analysis, nutrition-label extraction, voice parsing, gallery capture, review/edit flow, model evaluation, and usage controls.
+Food photo analysis, barcode lookup, nutrition-label extraction, voice parsing, gallery capture, review/edit flow, model evaluation, and usage controls.
 
 ## Phase 4 — Daily wellbeing
 Hydration, activity, fasting, routines, reminders, and insights.
