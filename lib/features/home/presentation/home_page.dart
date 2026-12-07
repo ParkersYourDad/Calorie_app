@@ -79,6 +79,8 @@ class HomePage extends ConsumerWidget {
               ),
             ),
           ],
+          const SizedBox(height: 22),
+          _WeekStrip(strings: strings, surface: surface, border: border, textColor: textColor, muted: muted),
           const SizedBox(height: 26),
           Row(
             children: [
@@ -279,6 +281,79 @@ class HomePage extends ConsumerWidget {
                     .toList(growable: false),
               );
             },
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _WeekStrip extends StatelessWidget {
+  const _WeekStrip({
+    required this.strings,
+    required this.surface,
+    required this.border,
+    required this.textColor,
+    required this.muted,
+  });
+
+  final AppLocalizations strings;
+  final Color surface;
+  final Color border;
+  final Color textColor;
+  final Color muted;
+
+  @override
+  Widget build(BuildContext context) {
+    final days = [
+      strings.monday,
+      strings.tuesday,
+      strings.wednesday,
+      strings.thursday,
+      strings.friday,
+      strings.saturday,
+      strings.sunday,
+    ];
+    return Container(
+      padding: const EdgeInsets.all(17),
+      decoration: BoxDecoration(
+        color: surface,
+        borderRadius: BorderRadius.circular(21),
+        border: Border.all(color: border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Text(
+                strings.week,
+                style: TextStyle(color: textColor, fontWeight: FontWeight.w600, fontSize: 13),
+              ),
+              const Spacer(),
+              Text(strings.streak, style: TextStyle(color: muted, fontSize: 11)),
+              const SizedBox(width: 6),
+              Text('—', style: TextStyle(color: textColor, fontSize: 11)),
+            ],
+          ),
+          const SizedBox(height: 14),
+          Row(
+            children: List.generate(days.length, (index) => Expanded(
+              child: Column(
+                children: [
+                  Text(days[index], style: TextStyle(color: muted, fontSize: 10)),
+                  const SizedBox(height: 8),
+                  Container(
+                    width: 25,
+                    height: 25,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(color: border, width: 1.2),
+                    ),
+                  ),
+                ],
+              ),
+            )),
           ),
         ],
       ),
