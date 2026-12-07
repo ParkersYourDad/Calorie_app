@@ -35,6 +35,12 @@ Start with:
 
 Phase 0 established the product and engineering baseline. Phase 1 is building the Flutter mobile shell and shared foundations before product features begin. See [Phase 1 implementation notes](docs/PHASE_1_IMPLEMENTATION.md).
 
+## Running locally
+
+Install Flutter stable 3.50.2 or newer, then generate native runners and deep-link configuration with `bash tool/bootstrap_platforms.sh`. Run `flutter pub get`, `flutter analyze`, and `flutter test`.
+
+To enable Supabase authentication, pass `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` using `--dart-define`. Never pass a service-role/secret key to the app. See [Phase 1 implementation notes](docs/PHASE_1_IMPLEMENTATION.md).
+
 ## Security
 
 Never commit API keys, service-role credentials, signing keys, user health data, or production secrets. Gemini credentials belong in Supabase Edge Function secrets, never in the mobile app.
