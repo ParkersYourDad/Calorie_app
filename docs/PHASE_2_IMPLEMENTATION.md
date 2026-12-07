@@ -15,6 +15,10 @@
 - Home dashboard backed by the local repository.
 - Offline-first persistence; records remain marked local-only until the remote schema and sync coordinator are deployed. The encrypted Phase 1 queue is reserved for pending remote writes.
 
+## Data-provider decision gate
+
+See [Food Data Provider Evaluation](FOOD_DATA_PROVIDER_EVALUATION.md) and [ADR 0010](ADR/0010-provider-neutral-food-catalog.md). FatSecret Premier is the preferred regional candidate pending written pricing and data-rights approval; USDA FoodData Central is the CC0 generic-food fallback. Open Food Facts is not merged into the proprietary catalog without an explicit ODbL share-alike decision.
+
 ## Explicitly deferred
 
 - AI photo, barcode, label OCR, and voice capture (Phase 3).
