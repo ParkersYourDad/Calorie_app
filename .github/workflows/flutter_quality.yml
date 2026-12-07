@@ -54,6 +54,11 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin "${GITHUB_HEAD_REF}"
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse "origin/${GITHUB_HEAD_REF}")" ]; then
+            echo 'Branch advanced during validation; a newer run will commit generated files.'
+            exit 0
+          fi
           git add .metadata android ios pubspec.yaml pubspec.lock lib test analysis_options.yaml
           if git diff --cached --quiet; then
             echo 'No generated or formatted changes to commit.'
