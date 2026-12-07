@@ -1,0 +1,40 @@
+# Nourish
+
+A mobile-first nutrition and wellbeing companion for iOS and Android.
+
+> **Project status:** Phase 0 — product and engineering foundation. No application features have been implemented yet.
+
+## Product direction
+
+Nourish helps people track food, nutrition, hydration, activity, and intermittent fasting with minimal effort. AI assists with food understanding, but users remain in control of every health log.
+
+## Approved product decisions
+
+- **Platforms:** iOS and Android only. No web or desktop app.
+- **Audience:** Global from day one.
+- **Languages:** English and Arabic, including full RTL support.
+- **Visual direction:** Premium monochrome minimalism; rounded geometry, calm surfaces, purposeful motion.
+- **Client:** Flutter and Dart, GoRouter, Riverpod, feature-first architecture.
+- **Backend:** Supabase (Postgres, Auth, Storage, Edge Functions).
+- **AI:** Gemini called only from trusted server-side Edge Functions.
+- **Architecture constraints:** No code generation, no Freezed, no build_runner.
+- **UI constraint:** Do not use Material Design as the product design system or use Material UI components for product screens.
+- **Food data:** Hybrid global and regional/local food data strategy.
+
+## Documentation
+
+Start with:
+1. [Product Constitution](docs/PRODUCT_CONSTITUTION.md)
+2. [Product Requirements](docs/PRODUCT_REQUIREMENTS.md)
+3. [Architecture](docs/ARCHITECTURE.md)
+4. [Design System](docs/DESIGN_SYSTEM.md)
+5. [Acceptance Criteria](docs/ACCEPTANCE_CRITERIA.md)
+6. [Master Agent Guidance](AGENTS.md)
+
+## Current milestone
+
+Phase 0 establishes product boundaries, engineering rules, architecture decisions, quality gates, and a reviewable backlog. Implementation of product features must not begin until the foundation is reviewed and approved.
+
+## Security
+
+Never commit API keys, service-role credentials, signing keys, user health data, or production secrets. Gemini credentials belong in Supabase Edge Function secrets, never in the mobile app.
