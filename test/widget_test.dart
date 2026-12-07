@@ -1,5 +1,7 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nourish/app/nourish_app.dart';
 import 'package:nourish/core/localization/app_localizations.dart';
 
 void main() {
@@ -17,5 +19,37 @@ void main() {
       expect(strings.home, 'الرئيسية');
       expect(strings.welcome, 'أهلاً بك في Nourish');
     });
+  });
+
+  testWidgets('starts on Home and switches to Arabic', (tester) async {
+    await tester.pumpWidget(
+      const ProviderScope(child: NourishApp()),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Welcome to Nourish'), findsOneWidget);
+    expect(find.text('Home'), findsOneWidget);
+
+    await tester.tap(find.text('English'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('أهلاً بك في Nourish'), findsOneWidget);
+    expect(find.text('الرئيسية'), findsOneWidget);
+  });
+
+  testWidgets('opens the four-item quick action sheet', (tester) async {
+    await tester.pumpWidget(
+      const ProviderScope(child: NourishApp()),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byIcon(CupertinoIcons.add));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Quick actions'), findsOneWidget);
+    expect(find.text('Log food'), findsOneWidget);
+    expect(find.text('Log workout'), findsOneWidget);
+    expect(find.text('Activity'), findsOneWidget);
+    expect(find.text('Food database'), findsOneWidget);
   });
 }
