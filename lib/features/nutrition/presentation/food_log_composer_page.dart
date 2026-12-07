@@ -207,6 +207,7 @@ class _FoodLogComposerPageState extends ConsumerState<FoodLogComposerPage> {
           '${now.day.toString().padLeft(2, '0')}';
       ref.invalidate(nutritionSummaryForDateProvider(dateKey));
       ref.invalidate(foodLogsForDateProvider(dateKey));
+      ref.read(selectedNutritionDateProvider.notifier).resetToToday();
 
       if (!mounted) return;
       await _showMessage(strings.mealLogged);
