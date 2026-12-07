@@ -78,6 +78,7 @@ class FoodRepository {
     String? nameArabic,
   }) async {
     _validateOwnerId(ownerId);
+    _validateNutrition(nutrition);
     _validateFoodInput(
       name: name,
       servingDescription: servingDescription,
@@ -110,6 +111,12 @@ class FoodRepository {
     if (food.isUserCreated || food.ownerId != null) {
       throw ArgumentError('Catalog foods must be shared and provider-sourced.');
     }
+    _validateNutrition(food.nutrition);
+    _validateFoodInput(
+      name: food.name,
+      servingDescription: food.servingDescription,
+      servingGrams: food.servingGrams,
+    );
     final db = await _database.database;
     await db.insert(
       'foods',
@@ -155,6 +162,21 @@ class FoodRepository {
         'servingGrams',
         'must be greater than zero',
       );
+    }
+  }
+
+  static void _validateNutrition(NutritionFacts nutrition) {
+    final values = [
+      nutrition.caloriesKcal,
+      nutrition.proteinGrams,
+      nutrition.carbohydrateGrams,
+      nutrition.fatGrams,
+      nutrition.fiberGrams,
+      nutrition.sugarGrams,
+      nutrition.sodiumMilligrams,
+    ];
+    if (values.any((value) => value != null && (!value.isFinite || value < 0))) {
+      throw ArgumentError('Nutrition values must be finite and non-negative.');
     }
   }
 
