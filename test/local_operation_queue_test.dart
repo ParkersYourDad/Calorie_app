@@ -90,6 +90,38 @@ void main() {
     );
   });
 
+  test('rejects empty owners and cross-account idempotency collisions', () async {
+    expect(
+      () => queue.enqueue(ownerId: ' ', payload: const {}),
+      throwsArgumentError,
+    );
+
+    await queue.enqueue(
+      ownerId: 'user-1',
+      payload: const {'type': 'food_log'},
+      idempotencyKey: 'shared-id',
+    );
+
+    expect(
+      () => queue.enqueue(
+        ownerId: 'user-2',
+        payload: const {'type': 'food_log'},
+        idempotencyKey: 'shared-id',
+      ),
+      throwsStateError,
+    );
+  });
+
+  test('clears only the selected account queue', () async {
+    await queue.enqueue(ownerId: 'user-1', payload: const {'sequence': 1});
+    await queue.enqueue(ownerId: 'user-2', payload: const {'sequence': 2});
+
+    await queue.clearForOwner('user-1');
+
+    expect(await queue.queuedCount(ownerId: 'user-1'), 0);
+    expect(await queue.queuedCount(ownerId: 'user-2'), 1);
+  });
+
   test('serializes concurrent enqueue operations', () async {
     final ids = await Future.wait(
       List.generate(
