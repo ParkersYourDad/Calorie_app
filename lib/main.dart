@@ -1,9 +1,25 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app/nourish_app.dart';
+import 'core/config/app_config.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  if (AppConfig.hasPartialSupabaseConfig) {
+    throw StateError(
+      'Provide both SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY.',
+    );
+  }
+
+  if (AppConfig.isSupabaseConfigured) {
+    await Supabase.initialize(
+      url: AppConfig.supabaseUrl,
+      publishableKey: AppConfig.supabasePublishableKey,
+    );
+  }
+
   runApp(const ProviderScope(child: NourishApp()));
 }
