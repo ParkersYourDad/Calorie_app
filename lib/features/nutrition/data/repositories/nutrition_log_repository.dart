@@ -624,19 +624,3 @@ class NutritionLogRepository {
     }
   }
 }
-).hasMatch(value)) {
-      throw ArgumentError.value(value, 'localDate', 'must use YYYY-MM-DD.');
-    }
-  }
-
-  static String? _optionalTrim(String? value) {
-    final trimmed = value?.trim();
-    return trimmed == null || trimmed.isEmpty ? null : trimmed;
-  }
-
-  static void _validateOwnerId(String ownerId) {
-    if (ownerId.trim().isEmpty) {
-      throw ArgumentError.value(ownerId, 'ownerId', 'must not be empty');
-    }
-  }
-}
