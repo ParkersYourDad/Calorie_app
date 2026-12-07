@@ -58,7 +58,7 @@ class NutritionLogRepository {
       localDate: date,
       timezoneOffsetMinutes: offset,
       notes: _optionalTrim(notes),
-      syncState: 'pending',
+      syncState: 'local_only',
       createdAtUtc: now,
       updatedAtUtc: now,
     );
@@ -269,7 +269,7 @@ class NutritionLogRepository {
     await txn.update(
       'food_logs',
       {
-        'sync_state': 'pending',
+        'sync_state': 'local_only',
         'updated_at_utc': DateTime.now().toUtc().toIso8601String(),
       },
       where: 'id = ? AND owner_id = ?',
