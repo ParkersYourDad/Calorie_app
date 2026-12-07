@@ -1,5 +1,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/config/app_config.dart';
+
 class AuthRepository {
   const AuthRepository(this._client);
 
@@ -22,6 +24,7 @@ class AuthRepository {
     return _client.auth.signUp(
       email: email.trim(),
       password: password,
+      options: const AuthOptions(emailRedirectTo: AppConfig.authRedirectUrl),
     );
   }
 
