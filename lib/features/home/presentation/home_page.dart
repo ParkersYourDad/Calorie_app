@@ -9,11 +9,18 @@ import '../../../core/theme/app_colors.dart';
 import '../../nutrition/application/nutrition_providers.dart';
 import '../../nutrition/domain/entities/food_log.dart';
 
-class HomePage extends ConsumerWidget {
+class HomePage extends ConsumerStatefulWidget {
   const HomePage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends ConsumerState<HomePage> {
+  DateTime _selectedDate = DateTime.now();
+
+  @override
+  Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
     final settings = ref.watch(appSettingsProvider);
     final isDark = settings.isDarkMode;
@@ -21,8 +28,10 @@ class HomePage extends ConsumerWidget {
     final muted = isDark ? const Color(0xFFAAA9A3) : AppColors.muted;
     final surface = isDark ? AppColors.darkSurface : AppColors.surface;
     final border = isDark ? AppColors.darkBorder : AppColors.border;
-    final summary = ref.watch(todayNutritionSummaryProvider);
-    final logs = ref.watch(todayFoodLogsProvider);
+    final selectedDay = _localDate(_selectedDate);
+    final isToday = _sameDay(_selectedDate, DateTime.now());
+    final summary = ref.watch(nutritionSummaryForDateProvider(selectedDay));
+    final logs = ref.watch(foodLogsForDateProvider(selectedDay));
     final goal = ref.watch(nutritionGoalProvider);
 
     return SafeArea(
@@ -80,13 +89,21 @@ class HomePage extends ConsumerWidget {
             ),
           ],
           const SizedBox(height: 22),
-          _WeekStrip(strings: strings, surface: surface, border: border, textColor: textColor, muted: muted),
+          _WeekStrip(
+            strings: strings,
+            selectedDate: _selectedDate,
+            surface: surface,
+            border: border,
+            textColor: textColor,
+            muted: muted,
+            onSelect: (date) => setState(() => _selectedDate = date),
+          ),
           const SizedBox(height: 26),
           Row(
             children: [
               Expanded(
                 child: Text(
-                  strings.today,
+                  isToday ? strings.today : _displayDate(_selectedDate),
                   style: TextStyle(
                     color: textColor,
                     fontSize: 27,
@@ -106,7 +123,8 @@ class HomePage extends ConsumerWidget {
             loading: () => const _LoadingCard(),
             error: (error, stackTrace) => _RetryCard(
               message: strings.authFailure,
-              onRetry: () => ref.invalidate(todayNutritionSummaryProvider),
+              onRetry: () =>
+                  ref.invalidate(nutritionSummaryForDateProvider(selectedDay)),
             ),
             data: (value) {
               final target = goal.asData?.value?.caloriesKcal;
@@ -155,9 +173,7 @@ class HomePage extends ConsumerWidget {
                           padding: EdgeInsets.zero,
                           onPressed: () => context.push('/nutrition-goal'),
                           child: Text(
-                            target == null
-                                ? strings.setGoal
-                                : strings.edit,
+                            target == null ? strings.setGoal : strings.edit,
                             style: TextStyle(color: muted, fontSize: 12),
                           ),
                         ),
@@ -237,7 +253,8 @@ class HomePage extends ConsumerWidget {
             loading: () => const _LoadingCard(),
             error: (error, stackTrace) => _RetryCard(
               message: strings.authFailure,
-              onRetry: () => ref.invalidate(todayFoodLogsProvider),
+              onRetry: () =>
+                  ref.invalidate(foodLogsForDateProvider(selectedDay)),
             ),
             data: (items) {
               if (items.isEmpty) {
@@ -295,21 +312,28 @@ class HomePage extends ConsumerWidget {
 class _WeekStrip extends StatelessWidget {
   const _WeekStrip({
     required this.strings,
+    required this.selectedDate,
     required this.surface,
     required this.border,
     required this.textColor,
     required this.muted,
+    required this.onSelect,
   });
 
   final AppLocalizations strings;
+  final DateTime selectedDate;
   final Color surface;
   final Color border;
   final Color textColor;
   final Color muted;
+  final ValueChanged<DateTime> onSelect;
 
   @override
   Widget build(BuildContext context) {
-    final days = [
+    final today = DateTime.now();
+    final monday = DateTime(today.year, today.month, today.day)
+        .subtract(Duration(days: today.weekday - 1));
+    final labels = [
       strings.monday,
       strings.tuesday,
       strings.wednesday,
@@ -318,6 +342,7 @@ class _WeekStrip extends StatelessWidget {
       strings.saturday,
       strings.sunday,
     ];
+
     return Container(
       padding: const EdgeInsets.all(17),
       decoration: BoxDecoration(
@@ -332,7 +357,11 @@ class _WeekStrip extends StatelessWidget {
             children: [
               Text(
                 strings.week,
-                style: TextStyle(color: textColor, fontWeight: FontWeight.w600, fontSize: 13),
+                style: TextStyle(
+                  color: textColor,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 13,
+                ),
               ),
               const Spacer(),
               Text(strings.streak, style: TextStyle(color: muted, fontSize: 11)),
@@ -342,22 +371,45 @@ class _WeekStrip extends StatelessWidget {
           ),
           const SizedBox(height: 14),
           Row(
-            children: List.generate(days.length, (index) => Expanded(
-              child: Column(
-                children: [
-                  Text(days[index], style: TextStyle(color: muted, fontSize: 10)),
-                  const SizedBox(height: 8),
-                  Container(
-                    width: 25,
-                    height: 25,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(color: border, width: 1.2),
+            children: List.generate(7, (index) {
+              final date = monday.add(Duration(days: index));
+              final selected = _sameDay(date, selectedDate);
+              return Expanded(
+                child: Column(
+                  children: [
+                    Text(
+                      labels[index],
+                      style: TextStyle(color: muted, fontSize: 10),
                     ),
-                  ),
-                ],
-              ),
-            )),
+                    const SizedBox(height: 7),
+                    CupertinoButton(
+                      padding: EdgeInsets.zero,
+                      minimumSize: const Size(34, 34),
+                      onPressed: () => onSelect(date),
+                      child: Container(
+                        width: 26,
+                        height: 26,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: selected ? textColor : const Color(0x00000000),
+                          border: Border.all(
+                            color: selected ? textColor : border,
+                            width: 1.2,
+                          ),
+                        ),
+                        child: selected
+                            ? Icon(
+                                CupertinoIcons.checkmark,
+                                size: 12,
+                                color: surface,
+                              )
+                            : null,
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            }),
           ),
         ],
       ),
@@ -531,4 +583,23 @@ class _RetryCard extends StatelessWidget {
       ),
     );
   }
+}
+
+bool _sameDay(DateTime first, DateTime second) {
+  return first.year == second.year &&
+      first.month == second.month &&
+      first.day == second.day;
+}
+
+String _localDate(DateTime value) {
+  final year = value.year.toString().padLeft(4, '0');
+  final month = value.month.toString().padLeft(2, '0');
+  final day = value.day.toString().padLeft(2, '0');
+  return '$year-$month-$day';
+}
+
+String _displayDate(DateTime value) {
+  final day = value.day.toString().padLeft(2, '0');
+  final month = value.month.toString().padLeft(2, '0');
+  return '$day/$month';
 }
