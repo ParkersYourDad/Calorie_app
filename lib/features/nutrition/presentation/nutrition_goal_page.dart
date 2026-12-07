@@ -3,8 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/localization/app_localizations.dart';
-import '../../application/nutrition_providers.dart';
-import '../../domain/entities/nutrition_goal.dart';
+import '../application/nutrition_providers.dart';
+import '../domain/entities/nutrition_goal.dart';
 
 class NutritionGoalPage extends ConsumerStatefulWidget {
   const NutritionGoalPage({super.key});
