@@ -16,13 +16,14 @@ Future<void> main() async {
   }
 
   if (AppConfig.isSupabaseConfigured) {
+    const secureStorage = FlutterSecureStorage();
     await Supabase.initialize(
       url: AppConfig.supabaseUrl,
       publishableKey: AppConfig.supabasePublishableKey,
-      authOptions: const FlutterAuthClientOptions(
+      authOptions: FlutterAuthClientOptions(
         authFlowType: AuthFlowType.pkce,
-        localStorage: SecureSessionStorage(FlutterSecureStorage()),
-        pkceAsyncStorage: SecurePkceStorage(FlutterSecureStorage()),
+        localStorage: SecureSessionStorage(secureStorage),
+        pkceAsyncStorage: SecurePkceStorage(secureStorage),
       ),
     );
   }
