@@ -123,7 +123,12 @@ class LocalOperationQueue {
       final operations = await _readAll();
       final id = idempotencyKey ?? _uuid.v4();
 
-      if (operations.any((operation) => operation.id == id)) {
+      final existingIndex =
+          operations.indexWhere((operation) => operation.id == id);
+      if (existingIndex != -1) {
+        if (operations[existingIndex].ownerId != ownerId) {
+          throw StateError('Idempotency key is already used by another owner.');
+        }
         return id;
       }
 
@@ -169,15 +174,19 @@ class LocalOperationQueue {
   Future<int> queuedCount({required String ownerId}) {
     return _exclusive(() async {
       final operations = await _readAll();
-      return operations.where((operation) => operation.ownerId == ownerId).length;
+      return operations
+          .where((operation) => operation.ownerId == ownerId)
+          .length;
     });
   }
 
-  Future<void> markSynced(String id) {
+  Future<void> markSynced(String id, {required String ownerId}) {
     return _exclusive(() async {
       final operations = await _readAll();
       final originalLength = operations.length;
-      operations.removeWhere((operation) => operation.id == id);
+      operations.removeWhere(
+        (operation) => operation.id == id && operation.ownerId == ownerId,
+      );
       if (operations.length == originalLength) return;
       await _writeAll(operations);
     });
@@ -185,11 +194,14 @@ class LocalOperationQueue {
 
   Future<void> scheduleRetry(
     String id, {
+    required String ownerId,
     required DateTime retryAt,
   }) {
     return _exclusive(() async {
       final operations = await _readAll();
-      final index = operations.indexWhere((operation) => operation.id == id);
+      final index = operations.indexWhere(
+        (operation) => operation.id == id && operation.ownerId == ownerId,
+      );
       if (index == -1) {
         throw StateError('Offline operation not found: $id');
       }
