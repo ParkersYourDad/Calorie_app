@@ -73,16 +73,6 @@ class AppLocalizations {
 
   String get nutritionSummary =>
       isArabic ? 'القيم الغذائية' : 'Nutrition facts';
-  String get week => isArabic ? 'هذا الأسبوع' : 'This week';
-  String get streak => isArabic ? 'التتابع' : 'Streak';
-  String get monday => isArabic ? 'ن' : 'M';
-  String get tuesday => isArabic ? 'ث' : 'T';
-  String get wednesday => isArabic ? 'ر' : 'W';
-  String get thursday => isArabic ? 'خ' : 'T';
-  String get friday => isArabic ? 'ج' : 'F';
-  String get saturday => isArabic ? 'س' : 'S';
-  String get sunday => isArabic ? 'ح' : 'S';
-
   String get foodSearch => isArabic ? 'البحث عن الطعام' : 'Find food';
   String get searchFoods =>
       isArabic ? 'ابحث عن طعام أو علامة تجارية' : 'Search foods or brands';
