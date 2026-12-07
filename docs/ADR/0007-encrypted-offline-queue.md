@@ -13,6 +13,7 @@ Mobile capture and future health-log writes must survive transient network loss.
 - Encrypt the complete queue envelope with AES-256-GCM using the `cryptography` package.
 - Generate a random 256-bit data key and store it through `flutter_secure_storage`.
 - Keep identifiers, payloads, timestamps, retry state, and operation types inside the encrypted envelope.
+- Store account ownership inside the encrypted payload and filter every read/count by owner.
 - Support idempotency keys, retry scheduling, and ordered pending reads.
 - If the key is missing while an encrypted queue file exists, fail closed and do not replace the data.
 - Serialize concurrent queue mutations within the process.
