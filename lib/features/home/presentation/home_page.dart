@@ -54,11 +54,11 @@ class HomePage extends ConsumerWidget {
               const SizedBox(width: 12),
               CupertinoButton(
                 padding: const EdgeInsets.all(8),
-                minSize: 36,
+                minimumSize: const Size(36, 36),
                 onPressed: () =>
                     ref.read(appSettingsProvider.notifier).toggleTheme(),
                 child: Icon(
-                  CupertinoIcons.circle_lefthalf_filled,
+                  CupertinoIcons.moon,
                   color: textColor,
                   size: 19,
                 ),
