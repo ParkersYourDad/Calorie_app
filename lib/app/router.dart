@@ -12,6 +12,7 @@ import '../features/nutrition/domain/entities/food.dart';
 import '../features/nutrition/presentation/food_entry_page.dart';
 import '../features/nutrition/presentation/food_log_composer_page.dart';
 import '../features/nutrition/presentation/food_search_page.dart';
+import '../features/nutrition/presentation/nutrition_goal_page.dart';
 import '../features/profile/presentation/profile_page.dart';
 import '../features/shell/presentation/app_shell.dart';
 
@@ -24,6 +25,7 @@ abstract final class AppRoutes {
   static const foodSearch = '/food-search';
   static const foodEntry = '/food-entry';
   static const foodLogComposer = '/food-log/compose';
+  static const nutritionGoal = '/nutrition-goal';
 }
 
 String get _initialLocation {
@@ -88,6 +90,14 @@ final GoRouter appRouter = GoRouter(
       pageBuilder: (context, state) => CupertinoPage<void>(
         key: state.pageKey,
         child: const FoodEntryPage(),
+      ),
+    ),
+    GoRoute(
+      path: AppRoutes.nutritionGoal,
+      name: 'nutrition-goal',
+      pageBuilder: (context, state) => CupertinoPage<void>(
+        key: state.pageKey,
+        child: const NutritionGoalPage(),
       ),
     ),
     GoRoute(
