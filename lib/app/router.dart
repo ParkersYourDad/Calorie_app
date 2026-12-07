@@ -6,6 +6,7 @@ import '../core/config/app_config.dart';
 import '../core/localization/app_localizations.dart';
 import '../features/auth/presentation/auth_page.dart';
 import '../features/home/presentation/home_page.dart';
+import '../features/profile/presentation/profile_page.dart';
 import '../features/shell/presentation/app_shell.dart';
 
 abstract final class AppRoutes {
@@ -52,7 +53,18 @@ final GoRouter appRouter = GoRouter(
         ),
         _placeholderBranch(AppRoutes.progress, 'progress'),
         _placeholderBranch(AppRoutes.coach, 'coach'),
-        _placeholderBranch(AppRoutes.profile, 'profile'),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: AppRoutes.profile,
+              name: 'profile',
+              pageBuilder: (context, state) => CupertinoPage<void>(
+                key: state.pageKey,
+                child: const ProfilePage(),
+              ),
+            ),
+          ],
+        ),
       ],
     ),
   ],
