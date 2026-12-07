@@ -1,3 +1,4 @@
+import 'food.dart';
 import 'nutrition_facts.dart';
 
 enum MealType {
