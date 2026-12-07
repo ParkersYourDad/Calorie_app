@@ -81,14 +81,14 @@ def configure_android() -> None:
     gradle_source = gradle_file.read_text(encoding="utf-8")
     if gradle_file.suffix == ".kts":
         updated_source, replacements = re.subn(
-            r"minSdk\\s*=\\s*flutter\\.minSdkVersion",
+            r"minSdk\s*=\s*flutter\.minSdkVersion",
             "minSdk = 23",
             gradle_source,
             count=1,
         )
     else:
         updated_source, replacements = re.subn(
-            r"minSdkVersion\\s+flutter\\.minSdkVersion",
+            r"minSdkVersion\s+flutter\.minSdkVersion",
             "minSdkVersion 23",
             gradle_source,
             count=1,
