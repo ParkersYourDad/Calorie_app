@@ -58,7 +58,8 @@ jobs:
             echo 'Branch advanced during validation; a newer run will commit generated files.'
             exit 0
           fi
-          git add .metadata android ios pubspec.yaml pubspec.lock lib test analysis_options.yaml
+          git add android ios pubspec.yaml pubspec.lock lib test analysis_options.yaml
+          git add -f .metadata
           if git diff --cached --quiet; then
             echo 'No generated or formatted changes to commit.'
           else
