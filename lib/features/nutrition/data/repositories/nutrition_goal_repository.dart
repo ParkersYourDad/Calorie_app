@@ -1,7 +1,7 @@
 import 'package:sqflite/sqflite.dart';
 
 import '../../../../core/storage/nourish_database.dart';
-import '../entities/nutrition_goal.dart';
+import '../../domain/entities/nutrition_goal.dart';
 
 class NutritionGoalRepository {
   const NutritionGoalRepository(this._database);
