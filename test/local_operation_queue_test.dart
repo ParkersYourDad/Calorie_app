@@ -84,8 +84,8 @@ void main() {
       directoryProvider: () async => temporaryDirectory,
     );
 
-    expect(
-      () => reopenedQueue.pending(ownerId: 'user-1'),
+    await expectLater(
+      reopenedQueue.pending(ownerId: 'user-1'),
       throwsA(isA<StateError>()),
     );
   });
@@ -102,8 +102,8 @@ void main() {
       idempotencyKey: 'shared-id',
     );
 
-    expect(
-      () => queue.enqueue(
+    await expectLater(
+      queue.enqueue(
         ownerId: 'user-2',
         payload: const {'type': 'food_log'},
         idempotencyKey: 'shared-id',
