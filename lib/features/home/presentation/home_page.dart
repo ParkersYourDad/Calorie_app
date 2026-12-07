@@ -1,9 +1,13 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../core/config/app_config.dart';
 import '../../../core/localization/app_localizations.dart';
 import '../../../core/settings/app_settings.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../nutrition/application/nutrition_providers.dart';
+import '../../nutrition/domain/entities/food_log.dart';
 
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
@@ -17,15 +21,9 @@ class HomePage extends ConsumerWidget {
     final muted = isDark ? const Color(0xFFAAA9A3) : AppColors.muted;
     final surface = isDark ? AppColors.darkSurface : AppColors.surface;
     final border = isDark ? AppColors.darkBorder : AppColors.border;
-    final weekdays = [
-      strings.monday,
-      strings.tuesday,
-      strings.wednesday,
-      strings.thursday,
-      strings.friday,
-      strings.saturday,
-      strings.sunday,
-    ];
+    final summary = ref.watch(todayNutritionSummaryProvider);
+    final logs = ref.watch(todayFoodLogsProvider);
+    final goal = ref.watch(nutritionGoalProvider);
 
     return SafeArea(
       child: ListView(
@@ -43,14 +41,9 @@ class HomePage extends ConsumerWidget {
                 ),
               ),
               const Spacer(),
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(CupertinoIcons.flame, color: muted, size: 18),
-                  const SizedBox(width: 5),
-                  Text('—', style: TextStyle(color: textColor, fontSize: 14)),
-                ],
-              ),
+              Icon(CupertinoIcons.flame, color: muted, size: 18),
+              const SizedBox(width: 5),
+              Text('—', style: TextStyle(color: textColor, fontSize: 14)),
               const SizedBox(width: 12),
               CupertinoButton(
                 padding: const EdgeInsets.all(8),
@@ -71,113 +64,386 @@ class HomePage extends ConsumerWidget {
               ),
             ],
           ),
-          const SizedBox(height: 26),
-          Container(
-            padding: const EdgeInsets.all(18),
-            decoration: BoxDecoration(
-              color: surface,
-              borderRadius: BorderRadius.circular(22),
-              border: Border.all(color: border),
+          if (!AppConfig.isSupabaseConfigured) ...[
+            const SizedBox(height: 14),
+            Container(
+              padding: const EdgeInsets.all(13),
+              decoration: BoxDecoration(
+                color: surface,
+                borderRadius: BorderRadius.circular(15),
+                border: Border.all(color: border),
+              ),
+              child: Text(
+                strings.localPreviewHint,
+                style: TextStyle(color: muted, fontSize: 11, height: 1.4),
+              ),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
+          ],
+          const SizedBox(height: 26),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  strings.today,
+                  style: TextStyle(
+                    color: textColor,
+                    fontSize: 27,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              CupertinoButton(
+                padding: EdgeInsets.zero,
+                onPressed: () => context.push('/food-search'),
+                child: Text(strings.logFood),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          summary.when(
+            loading: () => const _LoadingCard(),
+            error: (error, stackTrace) => _RetryCard(
+              message: strings.authFailure,
+              onRetry: () => ref.invalidate(todayNutritionSummaryProvider),
+            ),
+            data: (value) {
+              final target = goal.asData?.value?.caloriesKcal;
+              final progress = target == null || target <= 0
+                  ? 0.0
+                  : (value.caloriesKcal / target).clamp(0.0, 1.0);
+              return Container(
+                padding: const EdgeInsets.all(22),
+                decoration: BoxDecoration(
+                  color: surface,
+                  borderRadius: BorderRadius.circular(24),
+                  border: Border.all(color: border),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      strings.week,
-                      style: TextStyle(
-                        color: textColor,
-                        fontWeight: FontWeight.w600,
-                        fontSize: 14,
+                      strings.consumed,
+                      style: TextStyle(color: muted, fontSize: 12),
+                    ),
+                    const SizedBox(height: 6),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          value.caloriesKcal.toStringAsFixed(0),
+                          style: TextStyle(
+                            color: textColor,
+                            fontSize: 42,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: -1,
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsetsDirectional.only(
+                            start: 8,
+                            bottom: 8,
+                          ),
+                          child: Text(
+                            'kcal',
+                            style: TextStyle(color: muted, fontSize: 12),
+                          ),
+                        ),
+                        const Spacer(),
+                        Text(
+                          target == null
+                              ? strings.setGoal
+                              : '${target.toStringAsFixed(0)} kcal',
+                          style: TextStyle(color: muted, fontSize: 12),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 14),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: LinearProgressIndicator(
+                        value: progress,
+                        minHeight: 7,
+                        backgroundColor: border,
+                        valueColor: AlwaysStoppedAnimation<Color>(textColor),
                       ),
                     ),
-                    const Spacer(),
-                    Text(
-                      strings.streak,
-                      style: TextStyle(color: muted, fontSize: 11),
+                    const SizedBox(height: 14),
+                    Wrap(
+                      spacing: 14,
+                      runSpacing: 8,
+                      children: [
+                        _MacroValue(
+                          label: strings.protein,
+                          value: value.proteinGrams,
+                          muted: muted,
+                          textColor: textColor,
+                        ),
+                        _MacroValue(
+                          label: strings.carbohydrates,
+                          value: value.carbohydrateGrams,
+                          muted: muted,
+                          textColor: textColor,
+                        ),
+                        _MacroValue(
+                          label: strings.fat,
+                          value: value.fatGrams,
+                          muted: muted,
+                          textColor: textColor,
+                        ),
+                        _MacroValue(
+                          label: strings.fiber,
+                          value: value.fiberGrams,
+                          muted: muted,
+                          textColor: textColor,
+                        ),
+                      ],
                     ),
                   ],
                 ),
-                const SizedBox(height: 18),
-                Row(
-                  children: List.generate(7, (index) {
-                    return Expanded(
-                      child: Column(
-                        children: [
-                          Text(
-                            weekdays[index],
-                            style: TextStyle(color: muted, fontSize: 11),
-                          ),
-                          const SizedBox(height: 9),
-                          Container(
-                            width: 27,
-                            height: 27,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              border: Border.all(color: border, width: 1.2),
-                            ),
-                          ),
-                        ],
-                      ),
-                    );
-                  }),
-                ),
-              ],
-            ),
+              );
+            },
           ),
-          const SizedBox(height: 38),
-          Text(
-            strings.phaseLabel,
-            style: TextStyle(
-              color: muted,
-              fontSize: 11,
-              letterSpacing: 1.1,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            strings.welcome,
-            style: TextStyle(
-              color: textColor,
-              fontSize: 34,
-              height: 1.12,
-              fontWeight: FontWeight.w700,
-              letterSpacing: -1.1,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            strings.foundation,
-            style: TextStyle(color: muted, fontSize: 16),
-          ),
-          const SizedBox(height: 30),
-          Container(
-            padding: const EdgeInsets.all(22),
-            decoration: BoxDecoration(
-              color: surface,
-              borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: border),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  strings.home,
+          const SizedBox(height: 28),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  strings.meals,
                   style: TextStyle(
                     color: textColor,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 18,
+                    fontSize: 19,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
-                const SizedBox(height: 8),
-                Text(
-                  strings.homeSubtitle,
-                  style: TextStyle(color: muted, height: 1.5),
-                ),
-              ],
+              ),
+              CupertinoButton(
+                padding: EdgeInsets.zero,
+                onPressed: () => context.push('/food-search'),
+                child: Text(strings.addFood),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          logs.when(
+            loading: () => const _LoadingCard(),
+            error: (error, stackTrace) => _RetryCard(
+              message: strings.authFailure,
+              onRetry: () => ref.invalidate(todayFoodLogsProvider),
             ),
+            data: (items) {
+              if (items.isEmpty) {
+                return Container(
+                  padding: const EdgeInsets.all(22),
+                  decoration: BoxDecoration(
+                    color: surface,
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: border),
+                  ),
+                  child: Column(
+                    children: [
+                      Icon(CupertinoIcons.leaf, color: muted, size: 28),
+                      const SizedBox(height: 10),
+                      Text(
+                        strings.noMealsYet,
+                        style: TextStyle(
+                          color: textColor,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      CupertinoButton(
+                        onPressed: () => context.push('/food-search'),
+                        child: Text(strings.addFood),
+                      ),
+                    ],
+                  ),
+                );
+              }
+              return Column(
+                children: items
+                    .map(
+                      (log) => Padding(
+                        padding: const EdgeInsets.only(bottom: 10),
+                        child: _MealCard(
+                          log: log,
+                          strings: strings,
+                          surface: surface,
+                          border: border,
+                          textColor: textColor,
+                          muted: muted,
+                        ),
+                      ),
+                    )
+                    .toList(growable: false),
+              );
+            },
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MacroValue extends StatelessWidget {
+  const _MacroValue({
+    required this.label,
+    required this.value,
+    required this.muted,
+    required this.textColor,
+  });
+
+  final String label;
+  final double? value;
+  final Color muted;
+  final Color textColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label, style: TextStyle(color: muted, fontSize: 10)),
+        const SizedBox(height: 3),
+        Text(
+          value == null ? '—' : '${value!.toStringAsFixed(1)} g',
+          style: TextStyle(
+            color: textColor,
+            fontSize: 14,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _MealCard extends StatelessWidget {
+  const _MealCard({
+    required this.log,
+    required this.strings,
+    required this.surface,
+    required this.border,
+    required this.textColor,
+    required this.muted,
+  });
+
+  final FoodLog log;
+  final AppLocalizations strings;
+  final Color surface;
+  final Color border;
+  final Color textColor;
+  final Color muted;
+
+  @override
+  Widget build(BuildContext context) {
+    final title = switch (log.mealType) {
+      MealType.breakfast => strings.breakfast,
+      MealType.lunch => strings.lunch,
+      MealType.dinner => strings.dinner,
+      MealType.snack => strings.snack,
+    };
+    final calories = log.items.fold<double>(
+      0,
+      (total, item) => total + item.totalNutrition.caloriesKcal,
+    );
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: surface,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  title,
+                  style: TextStyle(
+                    color: textColor,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 14,
+                  ),
+                ),
+              ),
+              Text(
+                '${calories.toStringAsFixed(0)} kcal',
+                style: TextStyle(color: muted, fontSize: 11),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          ...log.items.map(
+            (item) => Padding(
+              padding: const EdgeInsets.only(top: 7),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      item.foodName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(color: textColor, fontSize: 13),
+                    ),
+                  ),
+                  Text(
+                    '× ${item.quantity.toStringAsFixed(1)}',
+                    style: TextStyle(color: muted, fontSize: 11),
+                  ),
+                  const SizedBox(width: 12),
+                  Text(
+                    item.totalNutrition.caloriesKcal.toStringAsFixed(0),
+                    style: TextStyle(
+                      color: textColor,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 12,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _LoadingCard extends StatelessWidget {
+  const _LoadingCard();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Padding(
+      padding: EdgeInsets.all(24),
+      child: Center(child: CupertinoActivityIndicator()),
+    );
+  }
+}
+
+class _RetryCard extends StatelessWidget {
+  const _RetryCard({required this.message, required this.onRetry});
+
+  final String message;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: CupertinoColors.tertiarySystemFill.resolveFrom(context),
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Row(
+        children: [
+          Expanded(child: Text(message)),
+          CupertinoButton(
+            padding: EdgeInsets.zero,
+            onPressed: onRetry,
+            child: const Icon(CupertinoIcons.refresh),
           ),
         ],
       ),
