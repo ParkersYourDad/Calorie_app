@@ -21,10 +21,9 @@ class ProfilePage extends ConsumerWidget {
         ? Supabase.instance.client.auth.currentUser
         : null;
 
-    return CupertinoPageScaffold(
-      child: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(24),
+    return SafeArea(
+      child: ListView(
+          padding: const EdgeInsets.fromLTRB(24, 24, 24, 140),
           children: [
             Text(
               strings.profile,
@@ -63,7 +62,6 @@ class ProfilePage extends ConsumerWidget {
                 style: TextStyle(color: muted),
               ),
           ],
-        ),
       ),
     );
   }
