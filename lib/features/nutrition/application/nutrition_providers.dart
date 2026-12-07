@@ -1,10 +1,8 @@
-import 'dart:async';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/config/app_config.dart';
-import '../../../core/storage/nourish_database.dart';
+import '../../../core/storage/nourish_database_provider.dart';
 import '../data/repositories/food_repository.dart';
 import '../data/repositories/nutrition_goal_repository.dart';
 import '../data/repositories/nutrition_log_repository.dart';
@@ -22,12 +20,6 @@ final nutritionOwnerIdProvider = Provider<String>((ref) {
     throw StateError('A signed-in account is required for nutrition data.');
   }
   return userId;
-});
-
-final nourishDatabaseProvider = Provider<NourishDatabase>((ref) {
-  final database = NourishDatabase();
-  ref.onDispose(() => unawaited(database.close()));
-  return database;
 });
 
 final foodRepositoryProvider = Provider<FoodRepository>((ref) {
