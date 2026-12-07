@@ -12,6 +12,7 @@ import 'secure_key_value_store.dart';
 class PendingOperation {
   const PendingOperation({
     required this.id,
+    required this.ownerId,
     required this.payload,
     required this.createdAt,
     this.attemptCount = 0,
@@ -19,6 +20,7 @@ class PendingOperation {
   });
 
   final String id;
+  final String ownerId;
   final Map<String, Object?> payload;
   final DateTime createdAt;
   final int attemptCount;
@@ -30,6 +32,7 @@ class PendingOperation {
   }) {
     return PendingOperation(
       id: id,
+      ownerId: ownerId,
       payload: payload,
       createdAt: createdAt,
       attemptCount: attemptCount ?? this.attemptCount,
@@ -40,6 +43,7 @@ class PendingOperation {
   Map<String, Object?> toJson() {
     return {
       'id': id,
+      'ownerId': ownerId,
       'payload': payload,
       'createdAtMicros': createdAt.toUtc().microsecondsSinceEpoch,
       'attemptCount': attemptCount,
@@ -49,12 +53,14 @@ class PendingOperation {
 
   factory PendingOperation.fromJson(Map<String, dynamic> json) {
     final id = json['id'];
+    final ownerId = json['ownerId'];
     final payload = json['payload'];
     final createdAtMicros = json['createdAtMicros'];
     final attemptCount = json['attemptCount'];
     final nextAttemptAtMicros = json['nextAttemptAtMicros'];
 
     if (id is! String ||
+        ownerId is! String ||
         payload is! Map<String, dynamic> ||
         createdAtMicros is! int ||
         attemptCount is! int ||
@@ -64,6 +70,7 @@ class PendingOperation {
 
     return PendingOperation(
       id: id,
+      ownerId: ownerId,
       payload: Map<String, Object?>.from(payload),
       createdAt: DateTime.fromMicrosecondsSinceEpoch(
         createdAtMicros,
@@ -107,8 +114,9 @@ class LocalOperationQueue {
   Future<SecretKey>? _keyFuture;
   Future<void> _tail = Future<void>.value();
 
-  Future<String> enqueue(
-    Map<String, Object?> payload, {
+  Future<String> enqueue({
+    required String ownerId,
+    required Map<String, Object?> payload,
     String? idempotencyKey,
   }) {
     return _exclusive(() async {
@@ -122,6 +130,7 @@ class LocalOperationQueue {
       operations.add(
         PendingOperation(
           id: id,
+          ownerId: ownerId,
           payload: payload,
           createdAt: DateTime.now().toUtc(),
         ),
@@ -132,6 +141,7 @@ class LocalOperationQueue {
   }
 
   Future<List<PendingOperation>> pending({
+    required String ownerId,
     DateTime? now,
     int limit = 50,
   }) {
@@ -139,22 +149,28 @@ class LocalOperationQueue {
       if (limit <= 0) return <PendingOperation>[];
 
       final currentTime = (now ?? DateTime.now()).toUtc();
-      final operations = await _readAll()
-        ..sort((left, right) => left.createdAt.compareTo(right.createdAt));
+      final operations = await _readAll();
+      operations.sort(
+        (left, right) => left.createdAt.compareTo(right.createdAt),
+      );
 
       return operations
           .where(
             (operation) =>
-                operation.nextAttemptAt == null ||
-                !operation.nextAttemptAt!.isAfter(currentTime),
+                operation.ownerId == ownerId &&
+                (operation.nextAttemptAt == null ||
+                    !operation.nextAttemptAt!.isAfter(currentTime)),
           )
           .take(limit)
           .toList(growable: false);
     });
   }
 
-  Future<int> queuedCount() {
-    return _exclusive(() async => (await _readAll()).length);
+  Future<int> queuedCount({required String ownerId}) {
+    return _exclusive(() async {
+      final operations = await _readAll();
+      return operations.where((operation) => operation.ownerId == ownerId).length;
+    });
   }
 
   Future<void> markSynced(String id) {
@@ -186,8 +202,12 @@ class LocalOperationQueue {
     });
   }
 
-  Future<void> clear() {
-    return _exclusive(() => _writeAll(<PendingOperation>[]));
+  Future<void> clearForOwner(String ownerId) {
+    return _exclusive(() async {
+      final operations = await _readAll();
+      operations.removeWhere((operation) => operation.ownerId == ownerId);
+      await _writeAll(operations);
+    });
   }
 
   Future<List<PendingOperation>> _readAll() async {
