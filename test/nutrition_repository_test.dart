@@ -108,6 +108,20 @@ void main() {
     expect(summary.fatGrams, 6);
     expect(summary.mealCount, 1);
     expect(summary.itemCount, 1);
+    expect(summary.sugarGrams, 12);
+    expect(summary.sodiumMilligrams, 120);
+
+    final updated = await logRepository.updateItemQuantity(
+      ownerId: 'owner-a',
+      itemId: log.items.single.id,
+      quantity: 1.5,
+    );
+    final updatedSummary = await logRepository.getDailySummary(
+      ownerId: 'owner-a',
+      localDate: '2026-12-07',
+    );
+    expect(updated, 1);
+    expect(updatedSummary.caloriesKcal, 180);
   });
 
   test('logged nutrition snapshots do not change with catalog edits', () async {
