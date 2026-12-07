@@ -5,7 +5,6 @@ on:
   push:
     branches:
       - main
-      - phase-1/**
   pull_request:
     branches:
       - main
@@ -68,6 +67,7 @@ jobs:
           fi
 
   ios:
+    if: github.event_name != 'push'
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
