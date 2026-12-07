@@ -37,7 +37,7 @@ class NutritionLogRepository {
 
     final localEatenAt = eatenAt ?? DateTime.now();
     final date = localDate ?? _formatLocalDate(localEatenAt.toLocal());
-    if (!RegExp(r'^\d{4}-\d{2}-\d{2}).hasMatch(date)) {
+    if (!_isValidLocalDate(date)) {
       throw ArgumentError.value(date, 'localDate', 'must use YYYY-MM-DD.');
     }
     final offset =
@@ -309,9 +309,20 @@ class NutritionLogRepository {
   }
 
   static void _validateLocalDate(String value) {
-    if (!RegExp(r'^\\d{4}-\\d{2}-\\d{2}$').hasMatch(value)) {
+    if (!_isValidLocalDate(value)) {
       throw ArgumentError.value(value, 'localDate', 'must use YYYY-MM-DD.');
     }
+  }
+
+  static bool _isValidLocalDate(String value) {
+    final parts = value.split('-');
+    if (parts.length != 3) return false;
+    final year = int.tryParse(parts[0]);
+    final month = int.tryParse(parts[1]);
+    final day = int.tryParse(parts[2]);
+    if (year == null || month == null || day == null) return false;
+    final parsed = DateTime(year, month, day);
+    return parsed.year == year && parsed.month == month && parsed.day == day;
   }
 
   static String? _optionalTrim(String? value) {
@@ -597,7 +608,7 @@ class NutritionLogRepository {
   }
 
   static void _validateLocalDate(String value) {
-    if (!RegExp(r'^\d{4}-\d{2}-\d{2}).hasMatch(value)) {
+    if (!_isValidLocalDate(value)) {
       throw ArgumentError.value(value, 'localDate', 'must use YYYY-MM-DD.');
     }
   }
