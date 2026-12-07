@@ -220,7 +220,11 @@ class AppShell extends ConsumerWidget {
                     padding: EdgeInsets.zero,
                     onPressed: () {
                       Navigator.of(sheetContext).pop();
-                      _showComingSoon(context, strings, action.$1);
+                      if (action.$3 == 'food' || action.$3 == 'database') {
+                        context.push('/food-search');
+                      } else {
+                        _showComingSoon(context, strings, action.$1);
+                      }
                     },
                     child: Container(
                       decoration: BoxDecoration(
