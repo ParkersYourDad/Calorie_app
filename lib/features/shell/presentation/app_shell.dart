@@ -138,6 +138,7 @@ class AppShell extends ConsumerWidget {
                   ),
                   child: Icon(
                     CupertinoIcons.add,
+                    semanticLabel: strings.quickActions,
                     color: background,
                     size: 24,
                   ),
