@@ -250,7 +250,7 @@ class HomePage extends ConsumerWidget {
                   ),
                   child: Column(
                     children: [
-                      Icon(CupertinoIcons.leaf, color: muted, size: 28),
+                      Icon(CupertinoIcons.heart, color: muted, size: 28),
                       const SizedBox(height: 10),
                       Text(
                         strings.noMealsYet,
