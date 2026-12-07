@@ -11,6 +11,24 @@ import '../domain/entities/food_log.dart';
 import '../domain/entities/nutrition_goal.dart';
 import '../domain/entities/nutrition_summary.dart';
 
+class SelectedNutritionDateController extends Notifier<DateTime> {
+  @override
+  DateTime build() => DateTime.now();
+
+  void select(DateTime value) {
+    state = DateTime(value.year, value.month, value.day);
+  }
+
+  void resetToToday() {
+    state = DateTime.now();
+  }
+}
+
+final selectedNutritionDateProvider =
+    NotifierProvider<SelectedNutritionDateController, DateTime>(
+  SelectedNutritionDateController.new,
+);
+
 const String localPreviewOwnerId = 'local-preview';
 
 final nutritionOwnerIdProvider = Provider<String>((ref) {
