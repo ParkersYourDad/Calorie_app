@@ -31,6 +31,7 @@ class _AuthRefreshNotifier extends ChangeNotifier {
     if (AppConfig.isSupabaseConfigured) {
       _subscription = Supabase.instance.client.auth.onAuthStateChange.listen(
         (_) => notifyListeners(),
+        onError: (Object error, StackTrace stackTrace) {},
       );
     }
   }
