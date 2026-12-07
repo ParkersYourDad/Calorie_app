@@ -96,6 +96,7 @@ class AppLocalizations {
   String get dinner => isArabic ? 'العشاء' : 'Dinner';
   String get snack => isArabic ? 'وجبة خفيفة' : 'Snack';
   String get logMeal => isArabic ? 'تسجيل الوجبة' : 'Log meal';
+  String get saveGoal => isArabic ? 'حفظ الهدف' : 'Save goal';
   String get saveFood => isArabic ? 'حفظ الطعام' : 'Save food';
   String get noFoodsYet =>
       isArabic ? 'لا توجد أطعمة محفوظة بعد' : 'No foods saved yet';
