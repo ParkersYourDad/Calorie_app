@@ -35,6 +35,24 @@ void main() {
 
     expect(find.text('أهلاً بك في Nourish'), findsOneWidget);
     expect(find.text('الرئيسية'), findsWidgets);
+    expect(
+      Directionality.of(tester.element(find.text('أهلاً بك في Nourish'))),
+      TextDirection.rtl,
+    );
+    final fabRect = tester.getRect(find.byIcon(CupertinoIcons.add));
+    expect(fabRect.center.dx, greaterThan(tester.view.physicalSize.width / 2));
+  });
+
+  testWidgets('navigates to the Progress destination', (tester) async {
+    await tester.pumpWidget(
+      const ProviderScope(child: NourishApp()),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Progress').first);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Progress'), findsWidgets);
   });
 
   testWidgets('opens the four-item quick action sheet', (tester) async {
