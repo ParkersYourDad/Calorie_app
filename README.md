@@ -2,7 +2,7 @@
 
 A mobile-first nutrition and wellbeing companion for iOS and Android.
 
-> **Project status:** Phase 0 — product and engineering foundation. No application features have been implemented yet.
+> **Project status:** Phase 1 — mobile foundation in progress on `phase-1/mobile-foundation`. Product features are not implemented yet.
 
 ## Product direction
 
@@ -33,7 +33,7 @@ Start with:
 
 ## Current milestone
 
-Phase 0 establishes product boundaries, engineering rules, architecture decisions, quality gates, and a reviewable backlog. Implementation of product features must not begin until the foundation is reviewed and approved.
+Phase 0 established the product and engineering baseline. Phase 1 is building the Flutter mobile shell and shared foundations before product features begin. See [Phase 1 implementation notes](docs/PHASE_1_IMPLEMENTATION.md).
 
 ## Security
 
