@@ -397,13 +397,7 @@ class _WeekStrip extends StatelessWidget {
                             width: 1.2,
                           ),
                         ),
-                        child: selected
-                            ? Icon(
-                                CupertinoIcons.checkmark,
-                                size: 12,
-                                color: surface,
-                              )
-                            : null,
+                        child: null,
                       ),
                     ),
                   ],
