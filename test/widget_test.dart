@@ -45,7 +45,9 @@ void main() {
       TextDirection.rtl,
     );
     final fabRect = tester.getRect(find.byIcon(CupertinoIcons.add));
-    expect(fabRect.center.dx, greaterThan(tester.view.physicalSize.width / 2));
+    expect(fabRect.center.dx, greaterThan(
+        tester.view.physicalSize.width / tester.view.devicePixelRatio / 2,
+      ));
   });
 
   testWidgets('navigates to the Progress destination', (tester) async {
