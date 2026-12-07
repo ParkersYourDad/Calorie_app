@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/home/presentation/home_page.dart';
 import '../features/shell/presentation/app_shell.dart';
 
 abstract final class AppRoutes {
@@ -17,16 +18,27 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state, navigationShell) =>
           AppShell(navigationShell: navigationShell),
       branches: [
-        _branch(AppRoutes.home, 'home'),
-        _branch(AppRoutes.progress, 'progress'),
-        _branch(AppRoutes.coach, 'coach'),
-        _branch(AppRoutes.profile, 'profile'),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: AppRoutes.home,
+              name: 'home',
+              pageBuilder: (context, state) => CupertinoPage<void>(
+                key: state.pageKey,
+                child: const HomePage(),
+              ),
+            ),
+          ],
+        ),
+        _placeholderBranch(AppRoutes.progress, 'progress'),
+        _placeholderBranch(AppRoutes.coach, 'coach'),
+        _placeholderBranch(AppRoutes.profile, 'profile'),
       ],
     ),
   ],
 );
 
-StatefulShellBranch _branch(String path, String name) {
+StatefulShellBranch _placeholderBranch(String path, String name) {
   return StatefulShellBranch(
     routes: [
       GoRoute(
