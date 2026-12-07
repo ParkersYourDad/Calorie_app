@@ -1,0 +1,115 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/localization/app_localizations.dart';
+import '../../../core/settings/app_settings.dart';
+import '../../../core/theme/app_colors.dart';
+
+class HomePage extends ConsumerWidget {
+  const HomePage({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final strings = AppLocalizations.of(context);
+    final settings = ref.watch(appSettingsProvider);
+    final isDark = settings.isDarkMode;
+    final textColor = isDark ? AppColors.darkInk : AppColors.ink;
+    final muted = isDark ? const Color(0xFFAAA9A3) : AppColors.muted;
+
+    return SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(24, 20, 24, 140),
+        children: [
+          Row(
+            children: [
+              Text(
+                strings.appName,
+                style: TextStyle(
+                  color: textColor,
+                  fontSize: 24,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: -0.8,
+                ),
+              ),
+              const Spacer(),
+              CupertinoButton(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                onPressed: () =>
+                    ref.read(appSettingsProvider.notifier).toggleTheme(),
+                child: Icon(
+                  CupertinoIcons.circle_lefthalf_filled,
+                  color: textColor,
+                  size: 20,
+                ),
+              ),
+              CupertinoButton(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                onPressed: () =>
+                    ref.read(appSettingsProvider.notifier).toggleLocale(),
+                child: Text(
+                  strings.language,
+                  style: TextStyle(color: textColor, fontSize: 13),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 44),
+          Text(
+            strings.phaseLabel,
+            style: TextStyle(
+              color: muted,
+              fontSize: 12,
+              letterSpacing: 1.1,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            strings.welcome,
+            style: TextStyle(
+              color: textColor,
+              fontSize: 34,
+              height: 1.12,
+              fontWeight: FontWeight.w700,
+              letterSpacing: -1.1,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            strings.foundation,
+            style: TextStyle(color: muted, fontSize: 16),
+          ),
+          const SizedBox(height: 36),
+          Container(
+            padding: const EdgeInsets.all(22),
+            decoration: BoxDecoration(
+              color: isDark ? AppColors.darkSurface : AppColors.surface,
+              borderRadius: BorderRadius.circular(24),
+              border: Border.all(
+                color: isDark ? AppColors.darkBorder : AppColors.border,
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  strings.home,
+                  style: TextStyle(
+                    color: textColor,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 18,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  strings.homeSubtitle,
+                  style: TextStyle(color: muted, height: 1.5),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
