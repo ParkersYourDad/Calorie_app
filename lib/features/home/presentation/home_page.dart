@@ -216,6 +216,19 @@ class HomePage extends ConsumerWidget {
                           muted: muted,
                           textColor: textColor,
                         ),
+                        _MacroValue(
+                          label: strings.sugar,
+                          value: value.sugarGrams,
+                          muted: muted,
+                          textColor: textColor,
+                        ),
+                        _MacroValue(
+                          label: strings.sodium,
+                          value: value.sodiumMilligrams,
+                          muted: muted,
+                          textColor: textColor,
+                          unit: 'mg',
+                        ),
                       ],
                     ),
                   ],
@@ -419,12 +432,14 @@ class _MacroValue extends StatelessWidget {
     required this.value,
     required this.muted,
     required this.textColor,
+    this.unit = 'g',
   });
 
   final String label;
   final double? value;
   final Color muted;
   final Color textColor;
+  final String unit;
 
   @override
   Widget build(BuildContext context) {
@@ -434,7 +449,7 @@ class _MacroValue extends StatelessWidget {
         Text(label, style: TextStyle(color: muted, fontSize: 10)),
         const SizedBox(height: 3),
         Text(
-          value == null ? '—' : '${value!.toStringAsFixed(1)} g',
+          value == null ? '—' : '${value!.toStringAsFixed(1)} $unit',
           style: TextStyle(
             color: textColor,
             fontSize: 14,
