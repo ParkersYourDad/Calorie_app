@@ -4,8 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/router.dart';
 import '../../../../core/localization/app_localizations.dart';
-import '../../application/nutrition_providers.dart';
-import '../../domain/entities/food.dart';
+import '../application/nutrition_providers.dart';
+import '../domain/entities/food.dart';
 
 class FoodSearchPage extends ConsumerStatefulWidget {
   const FoodSearchPage({super.key});
