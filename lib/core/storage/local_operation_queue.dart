@@ -26,10 +26,7 @@ class PendingOperation {
   final int attemptCount;
   final DateTime? nextAttemptAt;
 
-  PendingOperation copyWith({
-    int? attemptCount,
-    DateTime? nextAttemptAt,
-  }) {
+  PendingOperation copyWith({int? attemptCount, DateTime? nextAttemptAt}) {
     return PendingOperation(
       id: id,
       ownerId: ownerId,
@@ -97,8 +94,7 @@ class LocalOperationQueue {
     required this.secureKeyStore,
     Future<Directory> Function()? directoryProvider,
     this.fileName = 'nourish_offline_queue.enc',
-  }) : _directoryProvider =
-            directoryProvider ?? getApplicationSupportDirectory;
+  }) : _directoryProvider = directoryProvider ?? getApplicationSupportDirectory;
 
   static const String _encryptionKeyName =
       'nourish.offline_queue.encryption_key';
@@ -123,8 +119,9 @@ class LocalOperationQueue {
       final operations = await _readAll();
       final id = idempotencyKey ?? _uuid.v4();
 
-      final existingIndex =
-          operations.indexWhere((operation) => operation.id == id);
+      final existingIndex = operations.indexWhere(
+        (operation) => operation.id == id,
+      );
       if (existingIndex != -1) {
         if (operations[existingIndex].ownerId != ownerId) {
           throw StateError('Idempotency key is already used by another owner.');
@@ -249,12 +246,14 @@ class LocalOperationQueue {
       throw const FormatException('Invalid offline queue payload.');
     }
 
-    return decoded.map((item) {
-      if (item is! Map<String, dynamic>) {
-        throw const FormatException('Invalid offline queue item.');
-      }
-      return PendingOperation.fromJson(item);
-    }).toList(growable: true);
+    return decoded
+        .map((item) {
+          if (item is! Map<String, dynamic>) {
+            throw const FormatException('Invalid offline queue item.');
+          }
+          return PendingOperation.fromJson(item);
+        })
+        .toList(growable: true);
   }
 
   Future<void> _writeAll(List<PendingOperation> operations) async {
@@ -303,10 +302,7 @@ class LocalOperationQueue {
       (_) => Random.secure().nextInt(256),
       growable: false,
     );
-    await secureKeyStore.write(
-      _encryptionKeyName,
-      base64UrlEncode(keyBytes),
-    );
+    await secureKeyStore.write(_encryptionKeyName, base64UrlEncode(keyBytes));
     return SecretKey(keyBytes);
   }
 

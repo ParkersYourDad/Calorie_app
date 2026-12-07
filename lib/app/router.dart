@@ -64,10 +64,8 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: AppRoutes.signIn,
       name: 'sign-in',
-      pageBuilder: (context, state) => CupertinoPage<void>(
-        key: state.pageKey,
-        child: const AuthPage(),
-      ),
+      pageBuilder: (context, state) =>
+          CupertinoPage<void>(key: state.pageKey, child: const AuthPage()),
     ),
     StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) =>

@@ -64,10 +64,7 @@ class AppSettingsController extends Notifier<AppSettings> {
   Future<void> _persist() async {
     try {
       final preferences = await SharedPreferences.getInstance();
-      await preferences.setString(
-        'settings.locale',
-        state.locale.languageCode,
-      );
+      await preferences.setString('settings.locale', state.locale.languageCode);
       await preferences.setBool('settings.dark_mode', state.isDarkMode);
     } catch (_) {
       // The UI remains usable when persistence is temporarily unavailable.
@@ -77,5 +74,5 @@ class AppSettingsController extends Notifier<AppSettings> {
 
 final appSettingsProvider =
     NotifierProvider<AppSettingsController, AppSettings>(
-  AppSettingsController.new,
-);
+      AppSettingsController.new,
+    );

@@ -41,14 +41,13 @@ class AppLocalizations {
   String get signOut => isArabic ? 'تسجيل الخروج' : 'Sign out';
   String get signedInAs =>
       isArabic ? 'تم تسجيل الدخول باستخدام' : 'Signed in as';
-  String get authNotConfigured => isArabic
-      ? 'تسجيل الدخول غير مُعدّ بعد'
-      : 'Sign-in is not configured yet';
+  String get authNotConfigured =>
+      isArabic ? 'تسجيل الدخول غير مُعدّ بعد' : 'Sign-in is not configured yet';
   String get authConfigHint => isArabic
       ? 'أضف رابط مشروع Supabase ومفتاحه العام عند تشغيل التطبيق '
-          'لتفعيل الحسابات.'
+            'لتفعيل الحسابات.'
       : 'Provide your Supabase project URL and publishable key at '
-          'launch to enable accounts.';
+            'launch to enable accounts.';
   String get authSuccess => isArabic
       ? 'تم إنشاء الحساب. تحقق من بريدك الإلكتروني لتأكيده.'
       : 'Account created. Check your email to confirm your address.';

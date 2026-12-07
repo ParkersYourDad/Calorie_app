@@ -10,11 +10,7 @@ abstract final class AppTheme {
     barBackgroundColor: AppColors.paper,
     textTheme: CupertinoTextThemeData(
       primaryColor: AppColors.ink,
-      textStyle: TextStyle(
-        color: AppColors.ink,
-        fontSize: 16,
-        height: 1.4,
-      ),
+      textStyle: TextStyle(color: AppColors.ink, fontSize: 16, height: 1.4),
     ),
   );
 
@@ -25,11 +21,7 @@ abstract final class AppTheme {
     barBackgroundColor: AppColors.darkPaper,
     textTheme: CupertinoTextThemeData(
       primaryColor: AppColors.darkInk,
-      textStyle: TextStyle(
-        color: AppColors.darkInk,
-        fontSize: 16,
-        height: 1.4,
-      ),
+      textStyle: TextStyle(color: AppColors.darkInk, fontSize: 16, height: 1.4),
     ),
   );
 }

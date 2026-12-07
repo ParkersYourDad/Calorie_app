@@ -11,9 +11,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   if (AppConfig.hasPartialSupabaseConfig) {
-    throw StateError(
-      'Provide both SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY.',
-    );
+    throw StateError('Provide both SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY.');
   }
 
   if (AppConfig.isSupabaseConfigured) {

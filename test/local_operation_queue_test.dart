@@ -10,7 +10,9 @@ void main() {
   late LocalOperationQueue queue;
 
   setUp(() async {
-    temporaryDirectory = await Directory.systemTemp.createTemp('nourish-queue-');
+    temporaryDirectory = await Directory.systemTemp.createTemp(
+      'nourish-queue-',
+    );
     secureKeyStore = _MemorySecureKeyValueStore();
     queue = LocalOperationQueue(
       secureKeyStore: secureKeyStore,
@@ -29,17 +31,22 @@ void main() {
       'calories': 420,
     };
 
-    final firstId = await queue.enqueue(ownerId: 'user-1', payload: payload, idempotencyKey: 'operation-1');
-    final duplicateId =
-        await queue.enqueue(ownerId: 'user-1', payload: payload, idempotencyKey: 'operation-1');
+    final firstId = await queue.enqueue(
+      ownerId: 'user-1',
+      payload: payload,
+      idempotencyKey: 'operation-1',
+    );
+    final duplicateId = await queue.enqueue(
+      ownerId: 'user-1',
+      payload: payload,
+      idempotencyKey: 'operation-1',
+    );
 
     expect(firstId, 'operation-1');
     expect(duplicateId, firstId);
     expect(await queue.queuedCount(ownerId: 'user-1'), 1);
 
-    final file = File(
-      '${temporaryDirectory.path}/nourish_offline_queue.enc',
-    );
+    final file = File('${temporaryDirectory.path}/nourish_offline_queue.enc');
     final encryptedContents = await file.readAsString();
     expect(encryptedContents, isNot(contains('private meal name')));
 
@@ -52,7 +59,10 @@ void main() {
   });
 
   test('delays retries and increments attempt count', () async {
-    final id = await queue.enqueue(ownerId: 'user-1', payload: const {'type': 'activity_log'});
+    final id = await queue.enqueue(
+      ownerId: 'user-1',
+      payload: const {'type': 'activity_log'},
+    );
     final now = DateTime.utc(2026, 12, 7, 10);
     final retryAt = now.add(const Duration(minutes: 30));
 
@@ -67,7 +77,10 @@ void main() {
   });
 
   test('removes an operation after successful sync', () async {
-    final id = await queue.enqueue(ownerId: 'user-1', payload: const {'type': 'hydration_log'});
+    final id = await queue.enqueue(
+      ownerId: 'user-1',
+      payload: const {'type': 'hydration_log'},
+    );
 
     await queue.markSynced(id, ownerId: 'user-1');
 
@@ -76,7 +89,10 @@ void main() {
   });
 
   test('refuses to overwrite encrypted data if the key is missing', () async {
-    await queue.enqueue(ownerId: 'user-1', payload: const {'type': 'private_record'});
+    await queue.enqueue(
+      ownerId: 'user-1',
+      payload: const {'type': 'private_record'},
+    );
     await secureKeyStore.delete('nourish.offline_queue.encryption_key');
 
     final reopenedQueue = LocalOperationQueue(
@@ -90,27 +106,30 @@ void main() {
     );
   });
 
-  test('rejects empty owners and cross-account idempotency collisions', () async {
-    expect(
-      () => queue.enqueue(ownerId: ' ', payload: const {}),
-      throwsArgumentError,
-    );
+  test(
+    'rejects empty owners and cross-account idempotency collisions',
+    () async {
+      expect(
+        () => queue.enqueue(ownerId: ' ', payload: const {}),
+        throwsArgumentError,
+      );
 
-    await queue.enqueue(
-      ownerId: 'user-1',
-      payload: const {'type': 'food_log'},
-      idempotencyKey: 'shared-id',
-    );
-
-    await expectLater(
-      queue.enqueue(
-        ownerId: 'user-2',
+      await queue.enqueue(
+        ownerId: 'user-1',
         payload: const {'type': 'food_log'},
         idempotencyKey: 'shared-id',
-      ),
-      throwsStateError,
-    );
-  });
+      );
+
+      await expectLater(
+        queue.enqueue(
+          ownerId: 'user-2',
+          payload: const {'type': 'food_log'},
+          idempotencyKey: 'shared-id',
+        ),
+        throwsStateError,
+      );
+    },
+  );
 
   test('clears only the selected account queue', () async {
     await queue.enqueue(ownerId: 'user-1', payload: const {'sequence': 1});
@@ -126,7 +145,8 @@ void main() {
     final ids = await Future.wait(
       List.generate(
         12,
-        (index) => queue.enqueue(ownerId: 'user-1', payload: {'sequence': index}),
+        (index) =>
+            queue.enqueue(ownerId: 'user-1', payload: {'sequence': index}),
       ),
     );
 

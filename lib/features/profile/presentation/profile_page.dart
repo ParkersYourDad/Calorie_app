@@ -51,16 +51,10 @@ class ProfilePage extends ConsumerWidget {
                 await ref.read(authRepositoryProvider).signOut();
                 if (context.mounted) context.go('/sign-in');
               },
-              child: Text(
-                strings.signOut,
-                style: TextStyle(color: foreground),
-              ),
+              child: Text(strings.signOut, style: TextStyle(color: foreground)),
             ),
           ] else
-            Text(
-              strings.authNotConfigured,
-              style: TextStyle(color: muted),
-            ),
+            Text(strings.authNotConfigured, style: TextStyle(color: muted)),
         ],
       ),
     );

@@ -27,9 +27,7 @@ void main() {
   });
 
   testWidgets('starts on Home and switches to Arabic', (tester) async {
-    await tester.pumpWidget(
-      const ProviderScope(child: NourishApp()),
-    );
+    await tester.pumpWidget(const ProviderScope(child: NourishApp()));
     await tester.pumpAndSettle();
 
     expect(find.text('Welcome to Nourish'), findsOneWidget);
@@ -45,15 +43,16 @@ void main() {
       TextDirection.rtl,
     );
     final fabRect = tester.getRect(find.byIcon(CupertinoIcons.add));
-    expect(fabRect.center.dx, greaterThan(
+    expect(
+      fabRect.center.dx,
+      greaterThan(
         tester.view.physicalSize.width / tester.view.devicePixelRatio / 2,
-      ));
+      ),
+    );
   });
 
   testWidgets('navigates to the Progress destination', (tester) async {
-    await tester.pumpWidget(
-      const ProviderScope(child: NourishApp()),
-    );
+    await tester.pumpWidget(const ProviderScope(child: NourishApp()));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Progress').first);
@@ -63,9 +62,7 @@ void main() {
   });
 
   testWidgets('opens the four-item quick action sheet', (tester) async {
-    await tester.pumpWidget(
-      const ProviderScope(child: NourishApp()),
-    );
+    await tester.pumpWidget(const ProviderScope(child: NourishApp()));
     await tester.pumpAndSettle();
 
     await tester.tap(find.byIcon(CupertinoIcons.add));

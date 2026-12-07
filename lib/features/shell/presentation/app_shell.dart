@@ -34,10 +34,7 @@ class AppShell extends ConsumerWidget {
       child: Stack(
         children: [
           Positioned.fill(
-            child: SafeArea(
-              bottom: false,
-              child: navigationShell,
-            ),
+            child: SafeArea(bottom: false, child: navigationShell),
           ),
           Positioned(
             left: 16,

@@ -23,10 +23,7 @@ class SecureSessionStorage extends LocalStorage {
 
   @override
   Future<void> persistSession(String persistSessionString) {
-    return _storage.write(
-      key: _sessionKey,
-      value: persistSessionString,
-    );
+    return _storage.write(key: _sessionKey, value: persistSessionString);
   }
 
   @override
@@ -46,10 +43,7 @@ class SecurePkceStorage extends GotrueAsyncStorage {
   }
 
   @override
-  Future<void> setItem({
-    required String key,
-    required String value,
-  }) {
+  Future<void> setItem({required String key, required String value}) {
     return _storage.write(key: key, value: value);
   }
 
